@@ -90,15 +90,27 @@ class OperationalCriteriaTests(unittest.TestCase):
         ):
             self.assertIn(text, policy)
 
-    def test_all_editions_preserve_utf8_bom_bytes(self) -> None:
+    def test_all_editions_preserve_text_encoding_bom_and_byte_order(self) -> None:
         for relative_path in ("rules/coding-principles.md", "mini/agent.md", "lite/agent.md", "self/core.md"):
             with self.subTest(relative_path=relative_path):
                 policy = read_rule(relative_path)
-                self.assertIn("保留文件编码", policy)
-                self.assertIn("原有 BOM 状态", policy)
-                self.assertIn("EF BB BF", policy)
-                self.assertIn("不得新增", policy)
-                self.assertIn("视为文件内容", policy)
+                for text in ("保留文件编码", "所有被修改文本文件", "原字符编码", "BOM", "字节序"):
+                    self.assertIn(text, policy)
+                self.assertNotIn("必须保持原有 BOM 状态", policy)
+
+    def test_all_editions_verify_encoding_and_handle_uncertainty(self) -> None:
+        for relative_path in ("rules/coding-principles.md", "mini/agent.md", "lite/agent.md", "self/core.md"):
+            with self.subTest(relative_path=relative_path):
+                policy = read_rule(relative_path)
+                for text in ("编码无法确认", "先补证据", "写入后按原编码回读验证"):
+                    self.assertIn(text, policy)
+
+    def test_all_editions_allow_only_authorized_encoding_conversion(self) -> None:
+        for relative_path in ("rules/coding-principles.md", "mini/agent.md", "lite/agent.md", "self/core.md"):
+            with self.subTest(relative_path=relative_path):
+                policy = read_rule(relative_path)
+                for text in ("任务明确授权编码或 BOM 转换时", "以转换目标为准", "验证转换范围及内容未发生非预期变化"):
+                    self.assertIn(text, policy)
 
 
 if __name__ == "__main__":

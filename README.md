@@ -44,6 +44,7 @@ Evidence-driven behavior rules for AI coding agents. Choose a standalone edition
 │  ├─ technology.md # 模块：技术识别与自主选型
 │  └─ collaboration.md # 模块：多 Agent 协作
 ├─ eval/         # 规则回归验证基准（维护者使用）
+├─ tools/        # 可选辅助脚本，不随规则安装（如项目文档锚点检查）
 ├─ install.py    # 项目级 / Code Agent 用户级安装辅助
 ├─ AGENTS.md     # 跨工具纯指针入口：最终状态只保留一行规则路径
 ├─ CLAUDE.md     # Claude Code 专属入口
@@ -202,6 +203,20 @@ py -3 install.py agent custom --entry-file D:/agent-config/RULES.md --edition se
 
 内置预设分别使用当前用户目录下的 Cline `Documents/Cline/Rules/AGENTS.md`、Claude Code `.claude/CLAUDE.md` 和 Codex `.codex/AGENTS.md`。不同版本或安装方式若采用其他位置，使用 `--entry-file` 显式覆盖；安装后本仓库路径不能随意移动，否则绝对指针会失效。运行 `py -3 install.py --help` 查看完整参数。
 
+### 项目文档锚点检查
+
+`tools/check_doc_anchors.py` 是可选的独立脚本：使用 Python 3.8 或更高版本及标准库，不随规则安装，只读文件，不导入或执行目标项目代码。它检查项目文档中的代码锚点是否仍能在项目中检索到，适合放进 CI，或在重命名、迁移后运行：
+
+```bash
+py -3 tools/check_doc_anchors.py --root D:/work/my-project
+py -3 tools/check_doc_anchors.py --root D:/work/my-project --docs documents --exclude generated --json
+```
+
+- **检查范围**：`--docs`（默认 `documents/`）下非模板 Markdown 中的反引号片段。带 `document_status: template` 或 `project_facts: none` 的文档、围栏代码块、HTML 注释、紧跟“（示例”的片段、`.md` 文档引用、含空白或 `<占位>` 的片段不检查；`<!-- anchor-check: ignore -->` 所在行，以及 `<!-- anchor-check: off -->` 与 `<!-- anchor-check: on -->` 之间的内容也跳过。文档编号、命令和字面量不加反引号，或用上述标记排除。
+- **判定方式**：片段是项目内存在的路径或文件名，或在文档范围以外的非 Markdown 文件中按完整标识符检索到，即视为有效；`路径::符号` 要求文件存在且包含各段符号，`POST /api/x` 按路由路径检索，含 `*` 的片段按通配路径匹配。默认不检索 `.git`、`node_modules`、虚拟环境、常见构建输出目录、凭据类文件和二进制文件，可用 `--exclude` 追加排除。
+- **结果**：存在失效锚点时逐条列出文档位置与原因并以退出码 1 结束，参数或路径错误为 2；`--json` 输出结构化报告，`--verbose` 同时列出命中位置和跳过的片段。
+- **局限**：只验证锚点仍然存在，不验证语义；注释、字符串或测试数据中的提及也算命中。`billing.Order` 这类限定名按原文检索，代码中没有原文时改写为 `路径::符号`，或拆成标识符和路径两个锚点。
+
 ### 自动加载路径
 
 | 工具 | 自动加载的入口文件 | 备注 |
@@ -254,6 +269,8 @@ py -3 install.py agent custom --entry-file D:/agent-config/RULES.md --edition se
 ## 适用场景
 
 适合嵌入任何使用 AI Coding Agent 的团队项目，作为 Agent 行为的统一标准。
+
+评审中采纳的取舍和明确不采纳的建议记录在 [DESIGN-RATIONALE.md](./DESIGN-RATIONALE.md)，新增规则前先核对该文件以避免同类建议反复进出。
 
 ## 规则回归验证
 

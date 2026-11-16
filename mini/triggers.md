@@ -17,7 +17,7 @@
 | 竞态/时序/非确定性/跨模块 Bug、无法稳定复现，或验证失败且原因不明、修复后仍失败、未覆盖原始症状 | `methods/bug-diagnosis.md` |
 | 性能、容量、延迟、吞吐或资源消耗用于目标、选型或完成结论 | `methods/performance-evidence.md` |
 | 新增抽象/分层/模式、提取公共代码或结构重构 | `methods/neutral-design.md` |
-| 需从代码/Schema/表识别实体、关系或表示变换 | `methods/data-entity-analysis.md` |
+| 需从代码/Schema/表识别实体、关系或表示变换，或修改有其他持有者的可变对象（共享引用、缓存对象或跨异步传递） | `methods/data-entity-analysis.md` |
 | 新功能、计划、跨模块、上下文恢复、需建立或移交任务环境、实现路径/验证接缝不清，或新增入口、表示变化、事务/外部副作用需要推导，或改动将改变既有执行顺序、状态转换或副作用时机 | `methods/project-context.md` |
 仅在已加载方法准备实际读写目标项目的 `documents/*.md` 时，再加载 `methods/project-documents.md`。Bug 优先走诊断；只有上下文不足以诊断时才补项目上下文。权限执行风险走破坏性分析；权限目标语义不明时再叠加业务规则。
 

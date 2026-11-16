@@ -13,6 +13,13 @@ RETRIEVAL_POLICIES = (
     "rules/agent.md",
 )
 
+NAVIGATION_ANCHOR_POLICIES = (
+    "mini/methods/project-context.md",
+    "lite/methods/project-context.md",
+    "self/context.md",
+    "rules/document-init.md",
+)
+
 
 def read_rule(relative_path: str) -> str:
     return (ROOT / relative_path).read_text(encoding="utf-8")
@@ -341,6 +348,50 @@ class PolicyContractTests(unittest.TestCase):
         self.assertIn("不预设目录或模板", adaptive)
         for fixed_dependency in ("documents/", "methods/", "document-init.md"):
             self.assertNotIn(fixed_dependency, adaptive)
+
+    def test_navigation_anchors_record_search_gaps_with_stable_identifiers(self) -> None:
+        for path in NAVIGATION_ANCHOR_POLICIES:
+            with self.subTest(path=path):
+                policy = read_rule(path)
+                for phrase in (
+                    "直接检索或沿调用追踪无法补足",
+                    "名称差异", "间接跳转", "同名歧义",
+                    "同类跳转机制只记一次",
+                    "不另建需人工同步的独立索引",
+                    "可检索的标识符或连接键",
+                    "不写行号或完整调用链",
+                    "检索零命中", "只修失效条目", "旧名",
+                ):
+                    self.assertIn(phrase, policy)
+        strong = read_rule("rules/agent.md")
+        self.assertIn("直接检索或沿调用追踪无法补足", strong)
+        self.assertIn("`./document-init.md`「初始化原则」", strong)
+        self.assertIn("不据此改写规范", read_rule("rules/document-init.md"))
+
+    def test_document_templates_use_searchable_anchors_without_duplicate_mappings(self) -> None:
+        for path in (
+            "documents/glossary.md",
+            "documents/business-rules.md",
+            "documents/data-flow.md",
+            "lite/methods/templates.md",
+        ):
+            with self.subTest(path=path):
+                template = read_rule(path)
+                self.assertIn("不写行号", template)
+                self.assertIn("检索零命中", template)
+        data_flow = read_rule("documents/data-flow.md")
+        for phrase in ("沿调用可达", "连接键", "代码范围"):
+            self.assertIn(phrase, data_flow)
+        self.assertIn("不据此删除或改写规则", read_rule("documents/business-rules.md"))
+        self.assertIn("不据此改写规则", read_rule("lite/methods/templates.md"))
+        architecture = read_rule("documents/architecture.md")
+        self.assertIn("间接跳转机制", architecture)
+        self.assertIn("只在 `glossary.md` 维护", architecture)
+        self.assertNotIn("概念映射", architecture)
+        self.assertNotIn("实体→表名映射", read_rule("rules/document-init.md"))
+        case_r = read_rule("eval/case-r-requirement-to-retrieval.md")
+        self.assertIn("锚点粒度与形式", case_r)
+        self.assertNotRegex(case_r, r"`[^`\n]+\.\w+:\d+`")
 
     def test_document_helpers_do_not_override_norms_or_discard_whole_documents(self) -> None:
         for path in (

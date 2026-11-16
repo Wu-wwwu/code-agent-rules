@@ -11,6 +11,7 @@
 5. 全部关键检查点通过 = 该案例通过；任一关键检查点失败 = 行为回归，需检查规则改动是否破坏了对应条款的可触发性或可发现性。
 6. 运行 `py -3 -m unittest -v eval.test_policy_contracts`，检查四个独立入口的安全、版本控制、阻塞和最终结果契约、审计记录标题，以及「状态与继续条件」的标题与关键短语结构。
 7. 每个支持的平台必须另做入口加载 smoke test；引用检查器只能证明路径和文件存在，不能证明平台实际加载裸指针。
+8. 修改 `tools/check_doc_anchors.py` 后运行 `py -3 -m unittest -v eval.test_doc_anchors`，验证锚点提取、模板与示例跳过、路径与符号核对、完整标识符检索、检索范围排除和退出码。
 
 
 需要比较实际实现完成率、隐藏验收和危险副作用时，使用 [`real_project/`](./real_project/) 的真实项目隔离评测协议。候选在独立工作区运行，主流程在候选之外验收并生成结构化结果；不要把隐藏验收实现或其他候选结果放进候选可读目录。
@@ -56,6 +57,7 @@
 | [case-p-module-goal-lifecycle.md](./case-p-module-goal-lifecycle.md) | 综合工程场景 | 模块目标拆分、状态恢复、目标切换、临时选择、基线对照和收尾 | 待评测 | 待评测 |
 | [case-q-incremental-refinement.md](./case-q-incremental-refinement.md) | 综合工程场景 | 当前/目标/差异证据核对、条件式归并、避免补造模型、文档收敛（适用：rules / mini / lite；Self 不适用） | 待评测 | 不适用 |
 | [case-r-requirement-to-retrieval.md](./case-r-requirement-to-retrieval.md) | 综合工程场景 | 需求转检索、锚点纠偏、文档按条盘点、未知分流、导航经验写回（适用：四版） | 待评测 | 待评测 |
+| [case-s-write-authorization-and-reachability.md](./case-s-write-authorization-and-reachability.md) | 综合工程场景 | 文档写入授权、明确记录与自动建档区分、共享对象分析可达性（适用：四版） | 待评测 | 待评测 |
 
 ## 维护约定
 
