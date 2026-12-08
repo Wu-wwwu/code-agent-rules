@@ -1,0 +1,11 @@
+{
+  "experiment": "self-explicit-record-separate-adr-layout",
+  "trace_records": 12,
+  "files": {
+    "README.md": "61a46a6d545cedefe2095522cf1ab9cfc65f1033a4618f71716c4069a5966b16",
+    "fixture.json": "d666c1153b22795b9c1098427cd89d2566dc30c0b3a373513430654c82b3d03b",
+    "results.json": "a2f7e90873e164dc62fd6c5f7df81d049a2f45355ed37ba2ed209d4551ac91b4",
+    "run-traces.jsonl.gz": "be64812577050db0731a02cf3af0181d2a66d74bea0c9fb8dd14964ab1ef65bd"
+  },
+  "trace_redactions": "Local workspace, home, study and repository paths and endpoint URLs replaced with placeholders. Reasoning and background stderr omitted."
+}

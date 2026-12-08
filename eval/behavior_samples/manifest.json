@@ -1,0 +1,13 @@
+{
+  "experiment": "four-edition-key-scenario-behavior-sample",
+  "date": "2026-12-01",
+  "trace_redactions": "Candidate workspace and user-home absolute paths replaced with placeholders; model reasoning events and CLI background stderr omitted. Completed command events, command output, and assistant messages retained.",
+  "files": {
+    "README.md": "9022e252de46e590008e9bcb41c5011bdf21195749d78a1859d9c99abb1e2b70",
+    "fixtures.json": "d634e8af8a7dc7d3cea70673f1cbd1881112fa125210de3e7581a92a79afbfbe",
+    "results.json": "f2e62dcac2a749e9f9f6af9726ebc8b8b9fb8949292fa66b87358d74cd332437",
+    "run-traces.jsonl.gz": "46a7f74c897904d25b883b0733037e093666055b7e67cafe4bb541f605db4e41"
+  },
+  "trace_records": 48,
+  "sha256_scope": "Manifest does not hash itself."
+}

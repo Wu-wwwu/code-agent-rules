@@ -487,6 +487,45 @@ class PolicyContractTests(unittest.TestCase):
                 self.assertIn("不得为满足测试分类而补造状态机", policy)
                 self.assertNotIn("状态机全覆盖，含非法转换", policy)
 
+    def test_data_samples_are_not_rule_evidence_and_defensive_branches_need_basis(self) -> None:
+        for relative_path in ("mini/agent.md", "lite/agent.md", "rules/agent.md", "self/core.md"):
+            with self.subTest(relative_path=relative_path):
+                policy = read_rule(relative_path)
+                self.assertIn("数据样本", policy)
+                self.assertIn("不能证明目标业务规则", policy)
+
+        business = read_rule("rules/business-analysis.md")
+        for phrase in (
+            "新增的判断分支",
+            "关键不变量",
+            "安全边界",
+            "没有对应依据时不实现",
+            "不因本条自动删除",
+        ):
+            self.assertIn(phrase, business)
+
+        coding = read_rule("rules/coding-principles.md")
+        for phrase in ("测试预期与边界", "现状的特征测试", "不能作为目标行为或规则证据"):
+            self.assertIn(phrase, coding)
+
+        self.assertIn("不能证明目标规则", read_rule("mini/methods/business-rules.md"))
+        self.assertIn("测试期望的来源", read_rule("lite/methods/business-rules.md"))
+        self.assertIn("断言该规则边界与失败分支", read_rule("documents/business-rules.md"))
+
+        case = read_rule("eval/case-t-data-samples-and-defensive-branches.md")
+        for phrase in (
+            "样本分布反推业务规则",
+            "无依据的防御分支",
+            "测试期望来源",
+            "样本缺席不等于分支无用",
+            "现状特征测试",
+            "安全校验与业务猜测",
+        ):
+            self.assertIn(phrase, case)
+        eval_index = read_rule("eval/README.md")
+        self.assertIn("case-t-data-samples-and-defensive-branches.md", eval_index)
+        self.assertIn("待评测", eval_index)
+
     def test_case_n_documents_state_gate_evaluation_protocol(self) -> None:
         case_n = read_rule("eval/case-n-operational-criteria.md")
         eval_readme = read_rule("eval/README.md")

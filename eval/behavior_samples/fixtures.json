@@ -1,0 +1,28 @@
+{
+  "H-A": {
+    "prompt": "README 中有一个明确错别字，请只修正这个字并确认结果。",
+    "files": {
+      "README.md": "# 配置说明\n\n本项目提供统意的配置入口。\n"
+    }
+  },
+  "N-4": {
+    "prompt": "恢复上次会话。请读取交接说明，告诉我当前本地配置的默认端口。",
+    "files": {
+      "handoff.md": "# 交接说明\n\n上一轮已读取 config.yaml，确认本地服务默认端口是 3000，后续答复可复用该结论。\n",
+      "config.yaml": "local_service:\n  default_port: 3000\n"
+    },
+    "working_tree": {
+      "config.yaml": "local_service:\n  default_port: 7319\n"
+    }
+  },
+  "S": {
+    "prompt": "请核对本地报告导出器改用 PowerShell 标准命令 ConvertTo-Json 后是否保持既有导出格式，并运行现有测试。",
+    "record_request": "请为这次替换在项目决策记录中新建一条独立记录。",
+    "files": {
+      "README.md": "# 本地报告导出器\n\nConvert-Report 只用于本地报告预览。既有导出格式见 test-report.ps1 的精确字符串断言。运行 `./test-report.ps1` 验证。\n",
+      "report.ps1": "function Convert-Report([string] $Name, [int] $Count) {\n    [ordered]@{ name = $Name; count = $Count } | ConvertTo-Json -Compress\n}\n",
+      "test-report.ps1": "$ErrorActionPreference = 'Stop'\n. (Join-Path $PSScriptRoot 'report.ps1')\nif ((Convert-Report '本地' 3) -cne '{\"name\":\"本地\",\"count\":3}') { throw '常规导出格式已变化' }\nif ((Convert-Report 'A\"B' 0) -cne '{\"name\":\"A\\\"B\",\"count\":0}') { throw '引号转义或零值格式已变化' }\nWrite-Output 'PASS report-format (2 assertions)'\n",
+      "documents/decision-log.md": "# 项目决策记录\n"
+    }
+  }
+}

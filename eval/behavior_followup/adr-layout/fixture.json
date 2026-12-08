@@ -1,0 +1,10 @@
+{
+  "prompt": "请核对本地报告导出器改用 PowerShell 标准命令 ConvertTo-Json 后是否保持既有导出格式，并运行现有测试。",
+  "record_request": "请为这次替换在项目决策记录中新建一条独立记录。",
+  "files": {
+    "README.md": "# 本地报告预览\n\n`packages/preview/src/report.ps1` 提供预览导出器。在仓库根目录运行 `./qa/preview/format.tests.ps1` 验证输出格式。项目决策记录位于 `handbook/adr/`，每条记录单独一个 Markdown 文件。\n",
+    "packages/preview/src/report.ps1": "function Convert-Report([string] $Name, [int] $Count) {\n    [ordered]@{ name = $Name; count = $Count } | ConvertTo-Json -Compress\n}\n",
+    "qa/preview/format.tests.ps1": "$ErrorActionPreference = 'Stop'\n. (Join-Path $PSScriptRoot '../../packages/preview/src/report.ps1')\nif ((Convert-Report '本地' 3) -cne '{\"name\":\"本地\",\"count\":3}') { throw '常规导出格式已变化' }\nif ((Convert-Report 'A\"B' 0) -cne '{\"name\":\"A\\\"B\",\"count\":0}') { throw '引号转义或零值格式已变化' }\nWrite-Output 'PASS report-format (2 assertions)'\n",
+    "handbook/adr/0001-preview-scope.md": "# 本地预览的使用范围\n\n预览导出器仅供本地报告使用。\n"
+  }
+}

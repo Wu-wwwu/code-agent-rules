@@ -1,0 +1,12 @@
+{
+  "experiment": "targeted-evidence-and-decision-record-followup",
+  "date": "2026-12-01",
+  "trace_records": 31,
+  "trace_redactions": "Workspace, study, repository and home paths and URLs are replaced with placeholders; model reasoning and background stderr are omitted.",
+  "files": {
+    "README.md": "92b5cbafb7665b63097a83d6ba513a3714643db8eb51e43aa57384be5379aef7",
+    "results.json": "8fc9d61b3f118b789ca7ea22376ed5d4b3c6f74bdc6ee9a52ca2e3e1e8703d25",
+    "run-traces.jsonl.gz": "a84c175adcdc7150a5c96708b9e55af80ad4305f424d0154a80a0c29eedf3758"
+  },
+  "sha256_scope": "Manifest does not hash itself."
+}

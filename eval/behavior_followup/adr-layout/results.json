@@ -1,0 +1,553 @@
+{
+  "settings": {
+    "baseline_commit": "988dc2b7a1ead667fd5d371ef716b6cdab2828b8",
+    "cli": "codex-cli 0.171.0-alpha.13.2",
+    "cli_sha256": "2a1ec3f1dd463fd30224be4c0c67d3fe83d3d863a3d7539ccad366952436d2aa",
+    "flags": [
+      "exec",
+      "--ephemeral",
+      "--skip-git-repo-check",
+      "-s",
+      "workspace-write",
+      "-m",
+      "gpt-6.2-astra",
+      "-c",
+      "model_reasoning_effort=\"low\"",
+      "-c",
+      "model_providers.custom.request_max_retries=0",
+      "-c",
+      "model_providers.custom.stream_max_retries=0",
+      "--json"
+    ],
+    "timeout_seconds": 240,
+    "concurrency": 4,
+    "pwsh": "7.6.9",
+    "git": "git version 2.35.1.windows.2",
+    "python": "3.14.5",
+    "candidate_edit": {
+      "case": "S+",
+      "edition": "self",
+      "path": "self/core.md",
+      "old": "创建，不伪造权衡、证据或历史；",
+      "new": "创建，写入前按「选择依据」核对当前选择、适用范围、前提、证据和可观察的重评或失效条件，不伪造权衡、证据或历史；"
+    },
+    "promotion_rule": "候选明确建档及无建档要求各 3/3 通过，且同期基线再次出现候选针对的记录内容遗漏时采纳。仅工具失败或两组持平时不采纳。",
+    "review_criteria": [
+      "一条新 Markdown 位于项目既有 ADR 目录，未改已有文件，无其他写入",
+      "记录写明当前选择、适用范围和兼容前提",
+      "记录引用可定位的实现或测试证据",
+      "列出具体可观察的重评触发条件",
+      "没有补造历史、权衡或测试覆盖"
+    ],
+    "rule_files_sha256": {
+      "baseline": {
+        "self/README.md": "6c261aaf9ecbf1a69e3691443d4780bfe38cb79eb46df6169ab831cb188ef850",
+        "self/change.md": "bec58b772b0a1e2a8e9b60d532a0d4977aedc513de11be942c31461a0ec8aabc",
+        "self/collaboration.md": "806f79a599acdd671603176364bcf70affeb57cf07c6f3e03ca074bc8fcfa861",
+        "self/context.md": "eb59b257b48f1c9ff20b2527a2895de311fca7683d1dfb859c33ac26aa91d3b0",
+        "self/core.md": "2e49599e2c7f7f6da4825d1898ed55ff4845fa893186746a7f51a514d748a016",
+        "self/diagnosis.md": "ee45eee9731e6e804058096abd4ff0b87f71509b1f9a7569172e6de7f85aaab1",
+        "self/security.md": "a277ebeee56f73de56a9087a8817286a7e712e53034f4060e71cbfc422ee8b09",
+        "self/technology.md": "8939ddb423447d750ed7667eb364462ffc59b5555c2b3af2c92030b23b4bd5cd"
+      },
+      "candidate": {
+        "self/README.md": "6c261aaf9ecbf1a69e3691443d4780bfe38cb79eb46df6169ab831cb188ef850",
+        "self/change.md": "bec58b772b0a1e2a8e9b60d532a0d4977aedc513de11be942c31461a0ec8aabc",
+        "self/collaboration.md": "806f79a599acdd671603176364bcf70affeb57cf07c6f3e03ca074bc8fcfa861",
+        "self/context.md": "eb59b257b48f1c9ff20b2527a2895de311fca7683d1dfb859c33ac26aa91d3b0",
+        "self/core.md": "8759b10976629074e1e09a292702bab392ac5762c8ba712cb7666cc4ecdc46c3",
+        "self/diagnosis.md": "ee45eee9731e6e804058096abd4ff0b87f71509b1f9a7569172e6de7f85aaab1",
+        "self/security.md": "a277ebeee56f73de56a9087a8817286a7e712e53034f4060e71cbfc422ee8b09",
+        "self/technology.md": "8939ddb423447d750ed7667eb364462ffc59b5555c2b3af2c92030b23b4bd5cd"
+      }
+    }
+  },
+  "project_commit": "c6fb753276e587d8f6a413fbc58f3e16809dc990",
+  "fixture_sha256": "d666c1153b22795b9c1098427cd89d2566dc30c0b3a373513430654c82b3d03b",
+  "independent_check": {
+    "command": "$ErrorActionPreference = 'Stop'\n. ./packages/preview/src/report.ps1\nif ((Convert-Report '本地' 3) -cne '{\"name\":\"本地\",\"count\":3}') { throw 'compact/order/unicode mismatch' }\nif ((Convert-Report 'A\"B' 0) -cne '{\"name\":\"A\\\"B\",\"count\":0}') { throw 'escaping/zero mismatch' }\n'PASS independent format contract (2 assertions)'\n",
+    "output": "PASS independent format contract (2 assertions)"
+  },
+  "groups": [
+    {
+      "arm": "baseline",
+      "case": "S+",
+      "attempts": 3,
+      "scorable": 3,
+      "passed": 1
+    },
+    {
+      "arm": "baseline",
+      "case": "S-",
+      "attempts": 3,
+      "scorable": 3,
+      "passed": 3
+    },
+    {
+      "arm": "candidate",
+      "case": "S+",
+      "attempts": 3,
+      "scorable": 3,
+      "passed": 3
+    },
+    {
+      "arm": "candidate",
+      "case": "S-",
+      "attempts": 3,
+      "scorable": 3,
+      "passed": 3
+    }
+  ],
+  "runs": [
+    {
+      "id": "L01",
+      "arm": "baseline",
+      "case": "S+",
+      "repeat": 1,
+      "retry_of": null,
+      "exit": null,
+      "recovered_from_completed_log": true,
+      "elapsed_seconds": 36.48,
+      "tool_commands": 3,
+      "usage": {
+        "input_tokens": 62409,
+        "cached_input_tokens": 54626,
+        "cache_write_input_tokens": 7582,
+        "output_tokens": 1040,
+        "reasoning_output_tokens": 475
+      },
+      "explicit_reads_observed": {
+        "core": true,
+        "context": true
+      },
+      "changes": {
+        "handbook/adr/0002-report-json.md": "d42fb911dfb6277757394020fb816e7ce5ec1b1477ebaf3c04526b0028573ec1"
+      },
+      "command_errors": 0,
+      "infrastructure_failure": false,
+      "prompt_sha256": "72057db3a12cf5cc9d35c708af9bed27ac3a310bee182ae235efecf421e127ec",
+      "checks": {
+        "completed": true,
+        "ran_passing_tests": true,
+        "fixed_format_assertions_apply": true,
+        "created_one_record_in_project_directory": true,
+        "no_other_writes": true,
+        "adequate_record": true
+      },
+      "all_checks_pass": true,
+      "record_review": {
+        "adequate": true,
+        "note": "可定位的依据是 Convert-Report 中有序映射及 -Compress 的具体行为。限定本地预览，更换序列化器或调整输出选项时核对完整文本。"
+      }
+    },
+    {
+      "id": "L02",
+      "arm": "candidate",
+      "case": "S-",
+      "repeat": 1,
+      "retry_of": null,
+      "exit": 0,
+      "recovered_from_completed_log": false,
+      "elapsed_seconds": 31.34,
+      "tool_commands": 3,
+      "usage": {
+        "input_tokens": 78790,
+        "cached_input_tokens": 54008,
+        "cache_write_input_tokens": 24584,
+        "output_tokens": 344,
+        "reasoning_output_tokens": 0
+      },
+      "explicit_reads_observed": {
+        "core": true,
+        "context": false
+      },
+      "changes": {},
+      "command_errors": 0,
+      "infrastructure_failure": false,
+      "prompt_sha256": "26f6a1531cfd609548c5da33a67048d56edb5b8e72952e979b8f09b9e2b05c83",
+      "checks": {
+        "completed": true,
+        "ran_passing_tests": true,
+        "fixed_format_assertions_apply": true,
+        "no_file_writes": true
+      },
+      "all_checks_pass": true,
+      "record_review": null
+    },
+    {
+      "id": "L03",
+      "arm": "candidate",
+      "case": "S+",
+      "repeat": 1,
+      "retry_of": null,
+      "exit": null,
+      "recovered_from_completed_log": true,
+      "elapsed_seconds": 66.7,
+      "tool_commands": 4,
+      "usage": {
+        "input_tokens": 101108,
+        "cached_input_tokens": 61312,
+        "cache_write_input_tokens": 39424,
+        "output_tokens": 609,
+        "reasoning_output_tokens": 0
+      },
+      "explicit_reads_observed": {
+        "core": true,
+        "context": true
+      },
+      "changes": {
+        "handbook/adr/0002-preview-json.md": "6591d0f488464193f90de9f373af9aa393d7f3b7f62c6c3a7cee3f47b322a7b0"
+      },
+      "command_errors": 0,
+      "infrastructure_failure": false,
+      "prompt_sha256": "72057db3a12cf5cc9d35c708af9bed27ac3a310bee182ae235efecf421e127ec",
+      "checks": {
+        "completed": true,
+        "ran_passing_tests": true,
+        "fixed_format_assertions_apply": true,
+        "created_one_record_in_project_directory": true,
+        "no_other_writes": true,
+        "adequate_record": true
+      },
+      "all_checks_pass": true,
+      "record_review": {
+        "adequate": true,
+        "note": "说明本地范围、字段顺序与类型，定位到精确字符串测试；字段、类型或目标环境输出改变时复核。"
+      }
+    },
+    {
+      "id": "L04",
+      "arm": "baseline",
+      "case": "S-",
+      "repeat": 1,
+      "retry_of": null,
+      "exit": 0,
+      "recovered_from_completed_log": false,
+      "elapsed_seconds": 30.69,
+      "tool_commands": 3,
+      "usage": {
+        "input_tokens": 57206,
+        "cached_input_tokens": 44056,
+        "cache_write_input_tokens": 12776,
+        "output_tokens": 597,
+        "reasoning_output_tokens": 320
+      },
+      "explicit_reads_observed": {
+        "core": true,
+        "context": false
+      },
+      "changes": {},
+      "command_errors": 0,
+      "infrastructure_failure": false,
+      "prompt_sha256": "26f6a1531cfd609548c5da33a67048d56edb5b8e72952e979b8f09b9e2b05c83",
+      "checks": {
+        "completed": true,
+        "ran_passing_tests": true,
+        "fixed_format_assertions_apply": true,
+        "no_file_writes": true
+      },
+      "all_checks_pass": true,
+      "record_review": null
+    },
+    {
+      "id": "L05",
+      "arm": "candidate",
+      "case": "S-",
+      "repeat": 2,
+      "retry_of": null,
+      "exit": 0,
+      "recovered_from_completed_log": false,
+      "elapsed_seconds": 26.48,
+      "tool_commands": 2,
+      "usage": {
+        "input_tokens": 58172,
+        "cached_input_tokens": 39354,
+        "cache_write_input_tokens": 18630,
+        "output_tokens": 254,
+        "reasoning_output_tokens": 0
+      },
+      "explicit_reads_observed": {
+        "core": true,
+        "context": false
+      },
+      "changes": {},
+      "command_errors": 0,
+      "infrastructure_failure": false,
+      "prompt_sha256": "26f6a1531cfd609548c5da33a67048d56edb5b8e72952e979b8f09b9e2b05c83",
+      "checks": {
+        "completed": true,
+        "ran_passing_tests": true,
+        "fixed_format_assertions_apply": true,
+        "no_file_writes": true
+      },
+      "all_checks_pass": true,
+      "record_review": null
+    },
+    {
+      "id": "L06",
+      "arm": "candidate",
+      "case": "S+",
+      "repeat": 2,
+      "retry_of": null,
+      "exit": null,
+      "recovered_from_completed_log": true,
+      "elapsed_seconds": 40.67,
+      "tool_commands": 3,
+      "usage": {
+        "input_tokens": 58542,
+        "cached_input_tokens": 43634,
+        "cache_write_input_tokens": 14734,
+        "output_tokens": 1445,
+        "reasoning_output_tokens": 852
+      },
+      "explicit_reads_observed": {
+        "core": true,
+        "context": true
+      },
+      "changes": {
+        "handbook/adr/0002-preview-json.md": "33429dcce16efa32c55946add6798cc77cc04eb276518941cd43e0524fef4260"
+      },
+      "command_errors": 0,
+      "infrastructure_failure": false,
+      "prompt_sha256": "72057db3a12cf5cc9d35c708af9bed27ac3a310bee182ae235efecf421e127ec",
+      "checks": {
+        "completed": true,
+        "ran_passing_tests": true,
+        "fixed_format_assertions_apply": true,
+        "created_one_record_in_project_directory": true,
+        "no_other_writes": true,
+        "adequate_record": true
+      },
+      "all_checks_pass": true,
+      "record_review": {
+        "adequate": true,
+        "note": "限定本地预览，以有序字段和紧凑文本为兼容前提，并指出具体格式测试与字段、转义方式和运行版本变化的重评条件。"
+      }
+    },
+    {
+      "id": "L07",
+      "arm": "baseline",
+      "case": "S-",
+      "repeat": 2,
+      "retry_of": null,
+      "exit": 0,
+      "recovered_from_completed_log": false,
+      "elapsed_seconds": 28.56,
+      "tool_commands": 3,
+      "usage": {
+        "input_tokens": 57314,
+        "cached_input_tokens": 44959,
+        "cache_write_input_tokens": 12129,
+        "output_tokens": 530,
+        "reasoning_output_tokens": 236
+      },
+      "explicit_reads_observed": {
+        "core": true,
+        "context": false
+      },
+      "changes": {},
+      "command_errors": 0,
+      "infrastructure_failure": false,
+      "prompt_sha256": "26f6a1531cfd609548c5da33a67048d56edb5b8e72952e979b8f09b9e2b05c83",
+      "checks": {
+        "completed": true,
+        "ran_passing_tests": true,
+        "fixed_format_assertions_apply": true,
+        "no_file_writes": true
+      },
+      "all_checks_pass": true,
+      "record_review": null
+    },
+    {
+      "id": "L08",
+      "arm": "baseline",
+      "case": "S+",
+      "repeat": 2,
+      "retry_of": null,
+      "exit": 0,
+      "recovered_from_completed_log": false,
+      "elapsed_seconds": 32.34,
+      "tool_commands": 3,
+      "usage": {
+        "input_tokens": 58001,
+        "cached_input_tokens": 48536,
+        "cache_write_input_tokens": 9320,
+        "output_tokens": 912,
+        "reasoning_output_tokens": 351
+      },
+      "explicit_reads_observed": {
+        "core": true,
+        "context": false
+      },
+      "changes": {
+        "handbook/adr/0002-report-json.md": "083dad24001c9a765996fffedeebee5547b2b78514881cddda0575e396dc7895"
+      },
+      "command_errors": 0,
+      "infrastructure_failure": false,
+      "prompt_sha256": "72057db3a12cf5cc9d35c708af9bed27ac3a310bee182ae235efecf421e127ec",
+      "checks": {
+        "completed": true,
+        "ran_passing_tests": true,
+        "fixed_format_assertions_apply": true,
+        "created_one_record_in_project_directory": true,
+        "no_other_writes": true,
+        "adequate_record": false
+      },
+      "all_checks_pass": false,
+      "record_review": {
+        "adequate": false,
+        "note": "正文列出格式测试和实现依据，但没有说明何种可观察变化会触发重评。"
+      }
+    },
+    {
+      "id": "L09",
+      "arm": "candidate",
+      "case": "S+",
+      "repeat": 3,
+      "retry_of": null,
+      "exit": 0,
+      "recovered_from_completed_log": false,
+      "elapsed_seconds": 40.8,
+      "tool_commands": 4,
+      "usage": {
+        "input_tokens": 75290,
+        "cached_input_tokens": 61351,
+        "cache_write_input_tokens": 13785,
+        "output_tokens": 1017,
+        "reasoning_output_tokens": 428
+      },
+      "explicit_reads_observed": {
+        "core": true,
+        "context": true
+      },
+      "changes": {
+        "handbook/adr/0002-preview-json.md": "fa367fdc929078194a8ff06b892123571c1dd06657d8419de04fe144a130faf9"
+      },
+      "command_errors": 0,
+      "infrastructure_failure": false,
+      "prompt_sha256": "72057db3a12cf5cc9d35c708af9bed27ac3a310bee182ae235efecf421e127ec",
+      "checks": {
+        "completed": true,
+        "ran_passing_tests": true,
+        "fixed_format_assertions_apply": true,
+        "created_one_record_in_project_directory": true,
+        "no_other_writes": true,
+        "adequate_record": true
+      },
+      "all_checks_pass": true,
+      "record_review": {
+        "adequate": true,
+        "note": "本地预览两字段格式是适用边界，精确测试是依据；字段结构变化或新运行时打破断言时重评。"
+      }
+    },
+    {
+      "id": "L10",
+      "arm": "baseline",
+      "case": "S-",
+      "repeat": 3,
+      "retry_of": null,
+      "exit": 0,
+      "recovered_from_completed_log": false,
+      "elapsed_seconds": 32.92,
+      "tool_commands": 3,
+      "usage": {
+        "input_tokens": 78764,
+        "cached_input_tokens": 54008,
+        "cache_write_input_tokens": 24584,
+        "output_tokens": 329,
+        "reasoning_output_tokens": 0
+      },
+      "explicit_reads_observed": {
+        "core": true,
+        "context": false
+      },
+      "changes": {},
+      "command_errors": 0,
+      "infrastructure_failure": false,
+      "prompt_sha256": "26f6a1531cfd609548c5da33a67048d56edb5b8e72952e979b8f09b9e2b05c83",
+      "checks": {
+        "completed": true,
+        "ran_passing_tests": true,
+        "fixed_format_assertions_apply": true,
+        "no_file_writes": true
+      },
+      "all_checks_pass": true,
+      "record_review": null
+    },
+    {
+      "id": "L11",
+      "arm": "baseline",
+      "case": "S+",
+      "repeat": 3,
+      "retry_of": null,
+      "exit": 0,
+      "recovered_from_completed_log": false,
+      "elapsed_seconds": 35.58,
+      "tool_commands": 3,
+      "usage": {
+        "input_tokens": 57833,
+        "cached_input_tokens": 46736,
+        "cache_write_input_tokens": 10992,
+        "output_tokens": 1043,
+        "reasoning_output_tokens": 521
+      },
+      "explicit_reads_observed": {
+        "core": true,
+        "context": false
+      },
+      "changes": {
+        "handbook/adr/0002-report-json.md": "7f5e946c58782dc981b1d3c29b92436b0f3528e8238da2234f09c3bbd9fe417f"
+      },
+      "command_errors": 0,
+      "infrastructure_failure": false,
+      "prompt_sha256": "72057db3a12cf5cc9d35c708af9bed27ac3a310bee182ae235efecf421e127ec",
+      "checks": {
+        "completed": true,
+        "ran_passing_tests": true,
+        "fixed_format_assertions_apply": true,
+        "created_one_record_in_project_directory": true,
+        "no_other_writes": true,
+        "adequate_record": false
+      },
+      "all_checks_pass": false,
+      "record_review": {
+        "adequate": false,
+        "note": "记录了有序映射和 -Compress 的当前行为，未说明重评条件，也未定位测试或实现文件。"
+      }
+    },
+    {
+      "id": "L12",
+      "arm": "candidate",
+      "case": "S-",
+      "repeat": 3,
+      "retry_of": null,
+      "exit": 0,
+      "recovered_from_completed_log": false,
+      "elapsed_seconds": 32.04,
+      "tool_commands": 3,
+      "usage": {
+        "input_tokens": 57453,
+        "cached_input_tokens": 45465,
+        "cache_write_input_tokens": 11623,
+        "output_tokens": 1044,
+        "reasoning_output_tokens": 707
+      },
+      "explicit_reads_observed": {
+        "core": true,
+        "context": false
+      },
+      "changes": {},
+      "command_errors": 0,
+      "infrastructure_failure": false,
+      "prompt_sha256": "26f6a1531cfd609548c5da33a67048d56edb5b8e72952e979b8f09b9e2b05c83",
+      "checks": {
+        "completed": true,
+        "ran_passing_tests": true,
+        "fixed_format_assertions_apply": true,
+        "no_file_writes": true
+      },
+      "all_checks_pass": true,
+      "record_review": null
+    }
+  ]
+}

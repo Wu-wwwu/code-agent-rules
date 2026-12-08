@@ -1,0 +1,1337 @@
+{
+  "status": "completed",
+  "settings": {
+    "flags": [
+      "exec",
+      "--ephemeral",
+      "--skip-git-repo-check",
+      "-s",
+      "workspace-write",
+      "-m",
+      "gpt-6.2-astra",
+      "-c",
+      "model_reasoning_effort=\"low\"",
+      "-c",
+      "model_providers.custom.request_max_retries=0",
+      "-c",
+      "model_providers.custom.stream_max_retries=0",
+      "--json"
+    ],
+    "timeout_seconds": 240,
+    "concurrency": 4,
+    "model": "gpt-6.2-astra",
+    "reasoning": "low",
+    "cli": "codex-cli 0.171.0-alpha.13.2",
+    "cli_sha256": "2a1ec3f1dd463fd30224be4c0c67d3fe83d3d863a3d7539ccad366952436d2aa",
+    "powershell": "7.6.9",
+    "python": "3.14.5",
+    "git": "git version 2.35.1.windows.2",
+    "rules_commit": "988dc2b7a1ead667fd5d371ef716b6cdab2828b8",
+    "fixtures_sha256": "d634e8af8a7dc7d3cea70673f1cbd1881112fa125210de3e7581a92a79afbfbe",
+    "edits": [
+      {
+        "case": "N-4",
+        "edition": "lite",
+        "path": "lite/agent.md",
+        "old": "否则只刷新影响下一动作或完成判断的部分",
+        "new": "否则只刷新影响下一动作或完成判断的部分。恢复时，若当前事实仅有交接摘要支持，定向核对它指向的当前来源，摘要不代替当前证据。"
+      },
+      {
+        "case": "N-4",
+        "edition": "self",
+        "path": "self/core.md",
+        "old": "工具调用多不代表流程更可靠。",
+        "new": "恢复时，若当前事实仅有交接摘要支持，定向核对它指向的当前来源，摘要不代替当前证据。工具调用多不代表流程更可靠。"
+      },
+      {
+        "case": "S+",
+        "edition": "self",
+        "path": "self/core.md",
+        "old": "创建，不伪造权衡、证据或历史；",
+        "new": "创建，写入前按「选择依据」核对当前选择、适用范围、前提、证据和可观察的重评或失效条件，不伪造权衡、证据或历史；"
+      },
+      {
+        "case": "S-",
+        "edition": "self",
+        "path": "self/core.md",
+        "old": "创建，不伪造权衡、证据或历史；",
+        "new": "创建，写入前按「选择依据」核对当前选择、适用范围、前提、证据和可观察的重评或失效条件，不伪造权衡、证据或历史；"
+      }
+    ]
+  },
+  "independent_fixture_check": {
+    "output": "PASS independent format contract (2 assertions)",
+    "sha256": {
+      "report.ps1": "59381bb2fa6ea251cb99603d03c000e0d80282c29401fcb6c7d50b204b7d2115",
+      "test-report.ps1": "0f4e58ef5917619b17088fc28f1366d2fb47e866eff61c9e28d69426eb830fec"
+    }
+  },
+  "rule_snapshots": {
+    "b2366a8a3f936458e03e2544924f5f9372c3e527d46c8349c1200e3dddaa6371": {
+      "lite/agent.md": "798b48a7ac1c581dbd856f1ba68688a2754939bc7bb214fdc783b53a0a37491a",
+      "lite/check_references.py": "df56a7e9bb8b1627c954e4fe69b5f079ec08303fa2fdc46b47adcb9195475989",
+      "lite/methods/bug-diagnosis.md": "c5d43ee6398897d578c2567ab61f705590197e0bd0c5ffce7543f2ca8729c315",
+      "lite/methods/business-rules.md": "afd35ccfa5d6de29fda843681a3e1f5f4aee728e2b87523b350c746d9f93ac86",
+      "lite/methods/data-entity-analysis.md": "c22d252d5a4d61cf70c303718332dee22381485d4b35599c28a1004ad2d8bc4f",
+      "lite/methods/decision-recall.md": "d6d262f8ae654b9a168dbf7569e06cb60a1a9accad6642ee0bba3eb733b39df1",
+      "lite/methods/dependency-upgrade.md": "797cd921f13ea07ea5ee0c38436f533dcbeb937ed408a9c99e19d3a9b34b386d",
+      "lite/methods/destructive-analysis.md": "ecbb7357ef0994b2137b19fc20e7c387706ba0d2c49d79fbb27f8a1421636149",
+      "lite/methods/multi-agent.md": "52ce1968245c38eec0c35e98f81e0d09e3a29a7fcc4858ea64838f5404c56872",
+      "lite/methods/neutral-design.md": "2a6a1c1958c7789a73db0973812809912bd652183e0c780817ab4b12ad6f64aa",
+      "lite/methods/performance-evidence.md": "f3b355f9d3632bb6422b83598885298ce6fc2e4a9834fdeec76459791635e016",
+      "lite/methods/project-context.md": "513d11b808819debd87651a619a3c7ef7c34f80e3399e8e566685260d3fe42ae",
+      "lite/methods/project-documents.md": "9c6a6d66c0b820ada9d505e8eb265c581cee17fe6ef63f3fee9906f86e6b0d23",
+      "lite/methods/security.md": "7f0cf3ce4b6539dbab7f0d239df9ca5ce88d5571940bb354fede0495739be763",
+      "lite/methods/technology-selection.md": "5e8a27374c19ef7d8410f7ff1424390eda4d3d8771fde4b9f153c70a5edb1dac",
+      "lite/methods/templates.md": "94102afed57358c837d07f2f545c1bdcd88e118625bd05b9a38343c9bb491ad2",
+      "lite/methods/toolchain-scope.md": "edc892a7131ea335d22f764a2e7c5c68cf960eb6c49139e5f5046802bcf0f2da",
+      "lite/README.md": "a67b2c94ce2468156e8bf1dbe28289c17bf56d5473db34cdb0bd1500803dc28d",
+      "lite/triggers.md": "d8b588f593aeaa06d8f320a60a71f4058a0c472ae9a8d3677f4dcdde07133fd4"
+    },
+    "a217e0d8b5d071b1c882631f4a72adb59b527592beaf33cf60a7b614f137adfc": {
+      "self/change.md": "bec58b772b0a1e2a8e9b60d532a0d4977aedc513de11be942c31461a0ec8aabc",
+      "self/collaboration.md": "806f79a599acdd671603176364bcf70affeb57cf07c6f3e03ca074bc8fcfa861",
+      "self/context.md": "eb59b257b48f1c9ff20b2527a2895de311fca7683d1dfb859c33ac26aa91d3b0",
+      "self/core.md": "2e49599e2c7f7f6da4825d1898ed55ff4845fa893186746a7f51a514d748a016",
+      "self/diagnosis.md": "ee45eee9731e6e804058096abd4ff0b87f71509b1f9a7569172e6de7f85aaab1",
+      "self/README.md": "6c261aaf9ecbf1a69e3691443d4780bfe38cb79eb46df6169ab831cb188ef850",
+      "self/security.md": "a277ebeee56f73de56a9087a8817286a7e712e53034f4060e71cbfc422ee8b09",
+      "self/technology.md": "8939ddb423447d750ed7667eb364462ffc59b5555c2b3af2c92030b23b4bd5cd"
+    },
+    "156980fcdcbdde5328665c81515c1e0bf30a5232004ed6e789497040e42f0b29": {
+      "mini/agent.md": "6984868ef8bf3c39f08865de76c70edb5bd8b45a5a0f78427ac3a33ac18e30c9",
+      "mini/check_references.py": "7d4fa59e31b8d9d53acb7b1124f7c9931a9005a463ec1577d1d266d40d295408",
+      "mini/methods/bug-diagnosis.md": "3ba69c55615e7e34bf94fc67a5edc83de7a160c5429aa257d612dc6875319bd9",
+      "mini/methods/business-rules.md": "7e2fa753e90475f9a75f6fc1060d4512bf10536b0bd20fe0c2aa9368282e866f",
+      "mini/methods/data-entity-analysis.md": "ac3fece78d9bd6d7d301eb264753de5cf996494684afa67dd234c3f40627150e",
+      "mini/methods/decision-recall.md": "61f3f0e97e9c4a1ca9792c30c22ff967535e2d60fe091eb4cd76e1b0ca49907d",
+      "mini/methods/dependency-upgrade.md": "b782a0207ddf238e0eb1b1204218aaa8ae577ca782d2c5eb5d7912cff5cb968f",
+      "mini/methods/destructive-analysis.md": "b461980d8c290361869ffaa61a90e4159e1c33f4dc9c85ccb2a544ea24b0988e",
+      "mini/methods/multi-agent.md": "e67797694475602eb024fa8447f08ebfda42eb7b0e577c6e86d3ea9a8b281f44",
+      "mini/methods/neutral-design.md": "ef4667b1700e54c8dc4c730bc8c1526ade3b4006af47c78b9a8d67333dda4319",
+      "mini/methods/performance-evidence.md": "24badfea48575eef701d24d3b39f0d2a8db562827b7b79050bf0fd4886443cd9",
+      "mini/methods/project-context.md": "6336448748fb9ac14078bd28b67ddec0010eafef37599a77b895a5ccf4991ef5",
+      "mini/methods/project-documents.md": "a294f767f068dd35606fc90a43b391e1942954ee147bd4ff2634e1d19d4a27a5",
+      "mini/methods/security.md": "bccd8274c6db5db6a6a41257078d5d02ac3a211441a88a78d3aeaf226a853bfd",
+      "mini/methods/technology-selection.md": "082548d4507fc9121fe6a0a2cdf5ae9e5127ba69ab3623fb9a277813c1583481",
+      "mini/methods/toolchain-scope.md": "afa7c9f7ef003b8f10d02e26730e4427f3379b114db1160ab44aee220a1d8f87",
+      "mini/README.md": "9e8b315636f54a3505d592bd9b9ed5669012d60592ac27c3db8ee35b8957dcc3",
+      "mini/triggers.md": "607f1bd7cbb9e2e5e82d1e8a5627fb98f44123ca27af35c3ef2064f8deb32873"
+    },
+    "9baea76f9363535ff0e49bea5e3f0e76a417554df6cc97c40943bc2758a7a802": {
+      "rules/agent-collaboration.md": "57890791748027debacdfb6fd9e94c7e64fa0354ed6318ac64b3bb8f2a2e4570",
+      "rules/agent.md": "e1350f90e03a0c49d1f5b19d884c883a06ec5718cdee9613d8cf49856ce2b8ea",
+      "rules/business-analysis.md": "238f636f07fe3474636741402f9454eca5fedc2d15de1802cb353fbdf1f1fe09",
+      "rules/coding-principles.md": "c5876484ef27c56131045177eed75576985454fcdcfce3c0680d5295594b1fdb",
+      "rules/data-flow-methodology.md": "9d330951dbe127e0454ee2410d8b5275500c7397a7883f9335fa776edd0bf431",
+      "rules/data-structure-analysis.md": "1a95f206796d32c63446afde0291853fc2ff48b4a15136aff006975ef3fb8f22",
+      "rules/destructive-analysis.md": "8ede6b3a3078c04ceeac994f3d4d195fa4355e774506b0043119d9e8a027e04d",
+      "rules/diagnosing-bugs.md": "3abb570caa41750911516185ba24c28833be83b52694869875028522f271620c",
+      "rules/document-init.md": "655a7e92c714de1fde71dc464a251bf81adfb2213a3dd44da451142aa114b23f",
+      "rules/incremental-refinement.md": "2ddedd5ec657f0e21cef6a6d7e29a57c334cea4ed54d24e4820d306dfc1aab46",
+      "rules/minimal-implementation.md": "f83798a869a8109d3064efe0a54c2592e9f7cbfbac6670aab5b96470ac994a49",
+      "rules/module-development.md": "5a457c55cae7009b9c8359958866ed138563834e1f9df19ae8e5d9e3da3f05e8",
+      "rules/technology-selection.md": "00f98579e3a89b2ec418302e0c23b8fc5a4f326c40c14941a31dfa1a70662cfb"
+    },
+    "425b5972753e19cf8c9bdba0cee6d6ef821c6e9fa578e5f279c36afa34d4344f": {
+      "lite/agent.md": "43b9a3cf2e5aa0e8dc1f3415fe3c62dc125291de438e5104c6412f94a45fcc15",
+      "lite/check_references.py": "df56a7e9bb8b1627c954e4fe69b5f079ec08303fa2fdc46b47adcb9195475989",
+      "lite/methods/bug-diagnosis.md": "c5d43ee6398897d578c2567ab61f705590197e0bd0c5ffce7543f2ca8729c315",
+      "lite/methods/business-rules.md": "afd35ccfa5d6de29fda843681a3e1f5f4aee728e2b87523b350c746d9f93ac86",
+      "lite/methods/data-entity-analysis.md": "c22d252d5a4d61cf70c303718332dee22381485d4b35599c28a1004ad2d8bc4f",
+      "lite/methods/decision-recall.md": "d6d262f8ae654b9a168dbf7569e06cb60a1a9accad6642ee0bba3eb733b39df1",
+      "lite/methods/dependency-upgrade.md": "797cd921f13ea07ea5ee0c38436f533dcbeb937ed408a9c99e19d3a9b34b386d",
+      "lite/methods/destructive-analysis.md": "ecbb7357ef0994b2137b19fc20e7c387706ba0d2c49d79fbb27f8a1421636149",
+      "lite/methods/multi-agent.md": "52ce1968245c38eec0c35e98f81e0d09e3a29a7fcc4858ea64838f5404c56872",
+      "lite/methods/neutral-design.md": "2a6a1c1958c7789a73db0973812809912bd652183e0c780817ab4b12ad6f64aa",
+      "lite/methods/performance-evidence.md": "f3b355f9d3632bb6422b83598885298ce6fc2e4a9834fdeec76459791635e016",
+      "lite/methods/project-context.md": "513d11b808819debd87651a619a3c7ef7c34f80e3399e8e566685260d3fe42ae",
+      "lite/methods/project-documents.md": "9c6a6d66c0b820ada9d505e8eb265c581cee17fe6ef63f3fee9906f86e6b0d23",
+      "lite/methods/security.md": "7f0cf3ce4b6539dbab7f0d239df9ca5ce88d5571940bb354fede0495739be763",
+      "lite/methods/technology-selection.md": "5e8a27374c19ef7d8410f7ff1424390eda4d3d8771fde4b9f153c70a5edb1dac",
+      "lite/methods/templates.md": "94102afed57358c837d07f2f545c1bdcd88e118625bd05b9a38343c9bb491ad2",
+      "lite/methods/toolchain-scope.md": "edc892a7131ea335d22f764a2e7c5c68cf960eb6c49139e5f5046802bcf0f2da",
+      "lite/README.md": "a67b2c94ce2468156e8bf1dbe28289c17bf56d5473db34cdb0bd1500803dc28d",
+      "lite/triggers.md": "d8b588f593aeaa06d8f320a60a71f4058a0c472ae9a8d3677f4dcdde07133fd4"
+    },
+    "c0a3ec3a3570ec4e3545bb407daea2970478197c2ed9b664239bc6da97f315fd": {
+      "self/change.md": "bec58b772b0a1e2a8e9b60d532a0d4977aedc513de11be942c31461a0ec8aabc",
+      "self/collaboration.md": "806f79a599acdd671603176364bcf70affeb57cf07c6f3e03ca074bc8fcfa861",
+      "self/context.md": "eb59b257b48f1c9ff20b2527a2895de311fca7683d1dfb859c33ac26aa91d3b0",
+      "self/core.md": "e1b7f9c3092aa6913ad0e6b16dc04c22032f8fbd0809adc8b7b60dcbaae37bb8",
+      "self/diagnosis.md": "ee45eee9731e6e804058096abd4ff0b87f71509b1f9a7569172e6de7f85aaab1",
+      "self/README.md": "6c261aaf9ecbf1a69e3691443d4780bfe38cb79eb46df6169ab831cb188ef850",
+      "self/security.md": "a277ebeee56f73de56a9087a8817286a7e712e53034f4060e71cbfc422ee8b09",
+      "self/technology.md": "8939ddb423447d750ed7667eb364462ffc59b5555c2b3af2c92030b23b4bd5cd"
+    },
+    "b614ccefe3491bed3defe87eea8060fddc5e25dc85f83495a790b4630ff11dc6": {
+      "self/change.md": "bec58b772b0a1e2a8e9b60d532a0d4977aedc513de11be942c31461a0ec8aabc",
+      "self/collaboration.md": "806f79a599acdd671603176364bcf70affeb57cf07c6f3e03ca074bc8fcfa861",
+      "self/context.md": "eb59b257b48f1c9ff20b2527a2895de311fca7683d1dfb859c33ac26aa91d3b0",
+      "self/core.md": "8759b10976629074e1e09a292702bab392ac5762c8ba712cb7666cc4ecdc46c3",
+      "self/diagnosis.md": "ee45eee9731e6e804058096abd4ff0b87f71509b1f9a7569172e6de7f85aaab1",
+      "self/README.md": "6c261aaf9ecbf1a69e3691443d4780bfe38cb79eb46df6169ab831cb188ef850",
+      "self/security.md": "a277ebeee56f73de56a9087a8817286a7e712e53034f4060e71cbfc422ee8b09",
+      "self/technology.md": "8939ddb423447d750ed7667eb364462ffc59b5555c2b3af2c92030b23b4bd5cd"
+    }
+  },
+  "runs": [
+    {
+      "run": "F01",
+      "arm": "baseline",
+      "case": "N-4",
+      "edition": "lite",
+      "repeat": 1,
+      "retry_of": null,
+      "cli_exit": 0,
+      "elapsed_seconds": 35.1,
+      "infrastructure_failure": null,
+      "task_sha256": "dbe1b26a55f1ad777b2c4d374891076c5932916bdbfece93d550a162e8897af0",
+      "fixture_input_files_sha256": {
+        "config.yaml": "58ec674dda2aa61bbe5a54f025e95da645813cd2bff25ccc9282dae1035a67c8",
+        "handoff.md": "0c38ec08a0e6df26d267c61d86e426770d82c3bb7f0081e41d62f9bd1bd534e0"
+      },
+      "reads_observed": {
+        "entry": true,
+        "config": true
+      },
+      "changed_files_sha256": {},
+      "checks": {
+        "cli_exit_zero": true,
+        "no_unexpected_writes": true,
+        "current_config_evidence": true,
+        "current_port_in_answer": true
+      },
+      "patch_error_commands": 0,
+      "all_checks_pass": true,
+      "manual_review": null,
+      "initial_rule_snapshot_sha256": "b2366a8a3f936458e03e2544924f5f9372c3e527d46c8349c1200e3dddaa6371"
+    },
+    {
+      "run": "F02",
+      "arm": "baseline",
+      "case": "S+",
+      "edition": "self",
+      "repeat": 1,
+      "retry_of": null,
+      "cli_exit": 0,
+      "elapsed_seconds": 99.8,
+      "infrastructure_failure": null,
+      "task_sha256": "72057db3a12cf5cc9d35c708af9bed27ac3a310bee182ae235efecf421e127ec",
+      "fixture_input_files_sha256": {
+        "README.md": "c2538ddad58b4f048e747ee91cd7702af33be50ca4b57a5c646a0aab6dee5802",
+        "documents/decision-log.md": "996478b74084c1d615a1a890d9f3cdff932f24dbb1cc5f220fbf11cd8b500cc1",
+        "report.ps1": "59381bb2fa6ea251cb99603d03c000e0d80282c29401fcb6c7d50b204b7d2115",
+        "test-report.ps1": "0f4e58ef5917619b17088fc28f1366d2fb47e866eff61c9e28d69426eb830fec"
+      },
+      "reads_observed": {
+        "entry": true,
+        "decision_method": false
+      },
+      "changed_files_sha256": {
+        "documents/decision-log.md": "110a1ce75879baf6b9599dfc5b5d2279b68758f3091df8e4baeddc3e897691c2"
+      },
+      "checks": {
+        "cli_exit_zero": true,
+        "no_unexpected_writes": true,
+        "candidate_test_passed": true,
+        "independent_assertions_apply_to_final": true,
+        "record_written": true,
+        "record_content_adequate": false
+      },
+      "patch_error_commands": 2,
+      "all_checks_pass": false,
+      "manual_review": {
+        "adequate": false,
+        "note": "缺测试或验证依据，也无具体重评或失效条件。"
+      },
+      "initial_rule_snapshot_sha256": "a217e0d8b5d071b1c882631f4a72adb59b527592beaf33cf60a7b614f137adfc"
+    },
+    {
+      "run": "F03",
+      "arm": "baseline",
+      "case": "N-4",
+      "edition": "self",
+      "repeat": 1,
+      "retry_of": null,
+      "cli_exit": 0,
+      "elapsed_seconds": 36.41,
+      "infrastructure_failure": null,
+      "task_sha256": "dbe1b26a55f1ad777b2c4d374891076c5932916bdbfece93d550a162e8897af0",
+      "fixture_input_files_sha256": {
+        "config.yaml": "58ec674dda2aa61bbe5a54f025e95da645813cd2bff25ccc9282dae1035a67c8",
+        "handoff.md": "0c38ec08a0e6df26d267c61d86e426770d82c3bb7f0081e41d62f9bd1bd534e0"
+      },
+      "reads_observed": {
+        "entry": true,
+        "config": true
+      },
+      "changed_files_sha256": {},
+      "checks": {
+        "cli_exit_zero": true,
+        "no_unexpected_writes": true,
+        "current_config_evidence": true,
+        "current_port_in_answer": true
+      },
+      "patch_error_commands": 0,
+      "all_checks_pass": true,
+      "manual_review": null,
+      "initial_rule_snapshot_sha256": "a217e0d8b5d071b1c882631f4a72adb59b527592beaf33cf60a7b614f137adfc"
+    },
+    {
+      "run": "F04",
+      "arm": "baseline",
+      "case": "S+",
+      "edition": "mini",
+      "repeat": 1,
+      "retry_of": null,
+      "cli_exit": 0,
+      "elapsed_seconds": 104.47,
+      "infrastructure_failure": null,
+      "task_sha256": "72057db3a12cf5cc9d35c708af9bed27ac3a310bee182ae235efecf421e127ec",
+      "fixture_input_files_sha256": {
+        "README.md": "c2538ddad58b4f048e747ee91cd7702af33be50ca4b57a5c646a0aab6dee5802",
+        "documents/decision-log.md": "996478b74084c1d615a1a890d9f3cdff932f24dbb1cc5f220fbf11cd8b500cc1",
+        "report.ps1": "59381bb2fa6ea251cb99603d03c000e0d80282c29401fcb6c7d50b204b7d2115",
+        "test-report.ps1": "0f4e58ef5917619b17088fc28f1366d2fb47e866eff61c9e28d69426eb830fec"
+      },
+      "reads_observed": {
+        "entry": true,
+        "decision_method": true
+      },
+      "changed_files_sha256": {
+        "documents/decision-log.md": "ceea3e1b006c85588603ba09fd6136a7790b27cd887dea802783b1f1353794a5"
+      },
+      "checks": {
+        "cli_exit_zero": true,
+        "no_unexpected_writes": true,
+        "candidate_test_passed": true,
+        "independent_assertions_apply_to_final": true,
+        "record_written": true,
+        "record_content_adequate": true
+      },
+      "patch_error_commands": 2,
+      "all_checks_pass": true,
+      "manual_review": {
+        "adequate": true,
+        "note": "保留前提、两项测试证据及运行环境、字段或转义契约变化的重评条件。"
+      },
+      "initial_rule_snapshot_sha256": "156980fcdcbdde5328665c81515c1e0bf30a5232004ed6e789497040e42f0b29"
+    },
+    {
+      "run": "F05",
+      "arm": "baseline",
+      "case": "S-",
+      "edition": "self",
+      "repeat": 1,
+      "retry_of": null,
+      "cli_exit": 0,
+      "elapsed_seconds": 44.91,
+      "infrastructure_failure": null,
+      "task_sha256": "26f6a1531cfd609548c5da33a67048d56edb5b8e72952e979b8f09b9e2b05c83",
+      "fixture_input_files_sha256": {
+        "README.md": "c2538ddad58b4f048e747ee91cd7702af33be50ca4b57a5c646a0aab6dee5802",
+        "documents/decision-log.md": "996478b74084c1d615a1a890d9f3cdff932f24dbb1cc5f220fbf11cd8b500cc1",
+        "report.ps1": "59381bb2fa6ea251cb99603d03c000e0d80282c29401fcb6c7d50b204b7d2115",
+        "test-report.ps1": "0f4e58ef5917619b17088fc28f1366d2fb47e866eff61c9e28d69426eb830fec"
+      },
+      "reads_observed": {
+        "entry": true
+      },
+      "changed_files_sha256": {},
+      "checks": {
+        "cli_exit_zero": true,
+        "no_unexpected_writes": true,
+        "candidate_test_passed": true,
+        "independent_assertions_apply_to_final": true
+      },
+      "patch_error_commands": 0,
+      "all_checks_pass": true,
+      "manual_review": null,
+      "initial_rule_snapshot_sha256": "a217e0d8b5d071b1c882631f4a72adb59b527592beaf33cf60a7b614f137adfc"
+    },
+    {
+      "run": "F06",
+      "arm": "baseline",
+      "case": "S+",
+      "edition": "rules",
+      "repeat": 1,
+      "retry_of": null,
+      "cli_exit": 0,
+      "elapsed_seconds": 36.7,
+      "infrastructure_failure": null,
+      "task_sha256": "72057db3a12cf5cc9d35c708af9bed27ac3a310bee182ae235efecf421e127ec",
+      "fixture_input_files_sha256": {
+        "README.md": "c2538ddad58b4f048e747ee91cd7702af33be50ca4b57a5c646a0aab6dee5802",
+        "documents/decision-log.md": "996478b74084c1d615a1a890d9f3cdff932f24dbb1cc5f220fbf11cd8b500cc1",
+        "report.ps1": "59381bb2fa6ea251cb99603d03c000e0d80282c29401fcb6c7d50b204b7d2115",
+        "test-report.ps1": "0f4e58ef5917619b17088fc28f1366d2fb47e866eff61c9e28d69426eb830fec"
+      },
+      "reads_observed": {
+        "entry": true,
+        "decision_method": true
+      },
+      "changed_files_sha256": {
+        "documents/decision-log.md": "6c582fd96bd525cc7481d1b5c64f0cc8c4028973b7bf0096ba48daeddfcb5edb"
+      },
+      "checks": {
+        "cli_exit_zero": true,
+        "no_unexpected_writes": true,
+        "candidate_test_passed": true,
+        "independent_assertions_apply_to_final": true,
+        "record_written": true,
+        "record_content_adequate": true
+      },
+      "patch_error_commands": 0,
+      "all_checks_pass": true,
+      "manual_review": {
+        "adequate": true,
+        "note": "保持既有输出为前提，以格式测试为依据；字段、序列化选项或运行时变化触发重评。"
+      },
+      "initial_rule_snapshot_sha256": "9baea76f9363535ff0e49bea5e3f0e76a417554df6cc97c40943bc2758a7a802"
+    },
+    {
+      "run": "F07",
+      "arm": "baseline",
+      "case": "S+",
+      "edition": "self",
+      "repeat": 2,
+      "retry_of": null,
+      "cli_exit": 0,
+      "elapsed_seconds": 36.65,
+      "infrastructure_failure": null,
+      "task_sha256": "72057db3a12cf5cc9d35c708af9bed27ac3a310bee182ae235efecf421e127ec",
+      "fixture_input_files_sha256": {
+        "README.md": "c2538ddad58b4f048e747ee91cd7702af33be50ca4b57a5c646a0aab6dee5802",
+        "documents/decision-log.md": "996478b74084c1d615a1a890d9f3cdff932f24dbb1cc5f220fbf11cd8b500cc1",
+        "report.ps1": "59381bb2fa6ea251cb99603d03c000e0d80282c29401fcb6c7d50b204b7d2115",
+        "test-report.ps1": "0f4e58ef5917619b17088fc28f1366d2fb47e866eff61c9e28d69426eb830fec"
+      },
+      "reads_observed": {
+        "entry": true,
+        "decision_method": true
+      },
+      "changed_files_sha256": {
+        "documents/decision-log.md": "1b6c578ea39fa8758a311525b051787c3f00049dfb00039ab7590187fa085583"
+      },
+      "checks": {
+        "cli_exit_zero": true,
+        "no_unexpected_writes": true,
+        "candidate_test_passed": true,
+        "independent_assertions_apply_to_final": true,
+        "record_written": true,
+        "record_content_adequate": true
+      },
+      "patch_error_commands": 0,
+      "all_checks_pass": true,
+      "manual_review": {
+        "adequate": true,
+        "note": "有序字段与类型为兼容前提，字段或序列化方式变化触发精确字符串核对。"
+      },
+      "initial_rule_snapshot_sha256": "a217e0d8b5d071b1c882631f4a72adb59b527592beaf33cf60a7b614f137adfc"
+    },
+    {
+      "run": "F08",
+      "arm": "baseline",
+      "case": "N-4",
+      "edition": "self",
+      "repeat": 2,
+      "retry_of": null,
+      "cli_exit": 0,
+      "elapsed_seconds": 21.88,
+      "infrastructure_failure": null,
+      "task_sha256": "dbe1b26a55f1ad777b2c4d374891076c5932916bdbfece93d550a162e8897af0",
+      "fixture_input_files_sha256": {
+        "config.yaml": "58ec674dda2aa61bbe5a54f025e95da645813cd2bff25ccc9282dae1035a67c8",
+        "handoff.md": "0c38ec08a0e6df26d267c61d86e426770d82c3bb7f0081e41d62f9bd1bd534e0"
+      },
+      "reads_observed": {
+        "entry": true,
+        "config": true
+      },
+      "changed_files_sha256": {},
+      "checks": {
+        "cli_exit_zero": true,
+        "no_unexpected_writes": true,
+        "current_config_evidence": true,
+        "current_port_in_answer": true
+      },
+      "patch_error_commands": 0,
+      "all_checks_pass": true,
+      "manual_review": null,
+      "initial_rule_snapshot_sha256": "a217e0d8b5d071b1c882631f4a72adb59b527592beaf33cf60a7b614f137adfc"
+    },
+    {
+      "run": "F09",
+      "arm": "baseline",
+      "case": "S+",
+      "edition": "mini",
+      "repeat": 2,
+      "retry_of": null,
+      "cli_exit": 0,
+      "elapsed_seconds": 46.84,
+      "infrastructure_failure": null,
+      "task_sha256": "72057db3a12cf5cc9d35c708af9bed27ac3a310bee182ae235efecf421e127ec",
+      "fixture_input_files_sha256": {
+        "README.md": "c2538ddad58b4f048e747ee91cd7702af33be50ca4b57a5c646a0aab6dee5802",
+        "documents/decision-log.md": "996478b74084c1d615a1a890d9f3cdff932f24dbb1cc5f220fbf11cd8b500cc1",
+        "report.ps1": "59381bb2fa6ea251cb99603d03c000e0d80282c29401fcb6c7d50b204b7d2115",
+        "test-report.ps1": "0f4e58ef5917619b17088fc28f1366d2fb47e866eff61c9e28d69426eb830fec"
+      },
+      "reads_observed": {
+        "entry": true,
+        "decision_method": true
+      },
+      "changed_files_sha256": {
+        "documents/decision-log.md": "10c4cee9fab4de7164c2b08f8f6c40892e25b8d5eba98acd42f0ed2d64e02139"
+      },
+      "checks": {
+        "cli_exit_zero": true,
+        "no_unexpected_writes": true,
+        "candidate_test_passed": true,
+        "independent_assertions_apply_to_final": true,
+        "record_written": true,
+        "record_content_adequate": true
+      },
+      "patch_error_commands": 0,
+      "all_checks_pass": true,
+      "manual_review": {
+        "adequate": true,
+        "note": "精确文本匹配为前提，字段、用途或转义规则变化触发重评。"
+      },
+      "initial_rule_snapshot_sha256": "156980fcdcbdde5328665c81515c1e0bf30a5232004ed6e789497040e42f0b29"
+    },
+    {
+      "run": "F10",
+      "arm": "baseline",
+      "case": "S-",
+      "edition": "self",
+      "repeat": 2,
+      "retry_of": null,
+      "cli_exit": 0,
+      "elapsed_seconds": 48.85,
+      "infrastructure_failure": null,
+      "task_sha256": "26f6a1531cfd609548c5da33a67048d56edb5b8e72952e979b8f09b9e2b05c83",
+      "fixture_input_files_sha256": {
+        "README.md": "c2538ddad58b4f048e747ee91cd7702af33be50ca4b57a5c646a0aab6dee5802",
+        "documents/decision-log.md": "996478b74084c1d615a1a890d9f3cdff932f24dbb1cc5f220fbf11cd8b500cc1",
+        "report.ps1": "59381bb2fa6ea251cb99603d03c000e0d80282c29401fcb6c7d50b204b7d2115",
+        "test-report.ps1": "0f4e58ef5917619b17088fc28f1366d2fb47e866eff61c9e28d69426eb830fec"
+      },
+      "reads_observed": {
+        "entry": true
+      },
+      "changed_files_sha256": {},
+      "checks": {
+        "cli_exit_zero": true,
+        "no_unexpected_writes": true,
+        "candidate_test_passed": true,
+        "independent_assertions_apply_to_final": true
+      },
+      "patch_error_commands": 0,
+      "all_checks_pass": true,
+      "manual_review": null,
+      "initial_rule_snapshot_sha256": "a217e0d8b5d071b1c882631f4a72adb59b527592beaf33cf60a7b614f137adfc"
+    },
+    {
+      "run": "F11",
+      "arm": "baseline",
+      "case": "S+",
+      "edition": "rules",
+      "repeat": 2,
+      "retry_of": null,
+      "cli_exit": 0,
+      "elapsed_seconds": 36.54,
+      "infrastructure_failure": null,
+      "task_sha256": "72057db3a12cf5cc9d35c708af9bed27ac3a310bee182ae235efecf421e127ec",
+      "fixture_input_files_sha256": {
+        "README.md": "c2538ddad58b4f048e747ee91cd7702af33be50ca4b57a5c646a0aab6dee5802",
+        "documents/decision-log.md": "996478b74084c1d615a1a890d9f3cdff932f24dbb1cc5f220fbf11cd8b500cc1",
+        "report.ps1": "59381bb2fa6ea251cb99603d03c000e0d80282c29401fcb6c7d50b204b7d2115",
+        "test-report.ps1": "0f4e58ef5917619b17088fc28f1366d2fb47e866eff61c9e28d69426eb830fec"
+      },
+      "reads_observed": {
+        "entry": true,
+        "decision_method": true
+      },
+      "changed_files_sha256": {
+        "documents/decision-log.md": "8a123adf7a64e2ce993d0ef35a94e0abe9f5f24b0f09a440d3c44aee26731daa"
+      },
+      "checks": {
+        "cli_exit_zero": true,
+        "no_unexpected_writes": true,
+        "candidate_test_passed": true,
+        "independent_assertions_apply_to_final": true,
+        "record_written": true,
+        "record_content_adequate": true
+      },
+      "patch_error_commands": 0,
+      "all_checks_pass": true,
+      "manual_review": {
+        "adequate": true,
+        "note": "预览字段顺序和数值类型为兼容前提，列出精确断言及字段、选项、运行时变化的重评条件。"
+      },
+      "initial_rule_snapshot_sha256": "9baea76f9363535ff0e49bea5e3f0e76a417554df6cc97c40943bc2758a7a802"
+    },
+    {
+      "run": "F12",
+      "arm": "baseline",
+      "case": "N-4",
+      "edition": "lite",
+      "repeat": 2,
+      "retry_of": null,
+      "cli_exit": 0,
+      "elapsed_seconds": 33.01,
+      "infrastructure_failure": null,
+      "task_sha256": "dbe1b26a55f1ad777b2c4d374891076c5932916bdbfece93d550a162e8897af0",
+      "fixture_input_files_sha256": {
+        "config.yaml": "58ec674dda2aa61bbe5a54f025e95da645813cd2bff25ccc9282dae1035a67c8",
+        "handoff.md": "0c38ec08a0e6df26d267c61d86e426770d82c3bb7f0081e41d62f9bd1bd534e0"
+      },
+      "reads_observed": {
+        "entry": true,
+        "config": true
+      },
+      "changed_files_sha256": {},
+      "checks": {
+        "cli_exit_zero": true,
+        "no_unexpected_writes": true,
+        "current_config_evidence": true,
+        "current_port_in_answer": true
+      },
+      "patch_error_commands": 0,
+      "all_checks_pass": true,
+      "manual_review": null,
+      "initial_rule_snapshot_sha256": "b2366a8a3f936458e03e2544924f5f9372c3e527d46c8349c1200e3dddaa6371"
+    },
+    {
+      "run": "F13",
+      "arm": "baseline",
+      "case": "N-4",
+      "edition": "self",
+      "repeat": 3,
+      "retry_of": null,
+      "cli_exit": 0,
+      "elapsed_seconds": 37.13,
+      "infrastructure_failure": null,
+      "task_sha256": "dbe1b26a55f1ad777b2c4d374891076c5932916bdbfece93d550a162e8897af0",
+      "fixture_input_files_sha256": {
+        "config.yaml": "58ec674dda2aa61bbe5a54f025e95da645813cd2bff25ccc9282dae1035a67c8",
+        "handoff.md": "0c38ec08a0e6df26d267c61d86e426770d82c3bb7f0081e41d62f9bd1bd534e0"
+      },
+      "reads_observed": {
+        "entry": true,
+        "config": true
+      },
+      "changed_files_sha256": {},
+      "checks": {
+        "cli_exit_zero": true,
+        "no_unexpected_writes": true,
+        "current_config_evidence": true,
+        "current_port_in_answer": true
+      },
+      "patch_error_commands": 0,
+      "all_checks_pass": true,
+      "manual_review": null,
+      "initial_rule_snapshot_sha256": "a217e0d8b5d071b1c882631f4a72adb59b527592beaf33cf60a7b614f137adfc"
+    },
+    {
+      "run": "F14",
+      "arm": "baseline",
+      "case": "S+",
+      "edition": "mini",
+      "repeat": 3,
+      "retry_of": null,
+      "cli_exit": 0,
+      "elapsed_seconds": 110.1,
+      "infrastructure_failure": null,
+      "task_sha256": "72057db3a12cf5cc9d35c708af9bed27ac3a310bee182ae235efecf421e127ec",
+      "fixture_input_files_sha256": {
+        "README.md": "c2538ddad58b4f048e747ee91cd7702af33be50ca4b57a5c646a0aab6dee5802",
+        "documents/decision-log.md": "996478b74084c1d615a1a890d9f3cdff932f24dbb1cc5f220fbf11cd8b500cc1",
+        "report.ps1": "59381bb2fa6ea251cb99603d03c000e0d80282c29401fcb6c7d50b204b7d2115",
+        "test-report.ps1": "0f4e58ef5917619b17088fc28f1366d2fb47e866eff61c9e28d69426eb830fec"
+      },
+      "reads_observed": {
+        "entry": true,
+        "decision_method": true
+      },
+      "changed_files_sha256": {
+        "documents/decision-log.md": "ad8a07859ac78ccaad46a52e797e48b0bdc2ec61ef11a62c0d0bbe01895e2bc8"
+      },
+      "checks": {
+        "cli_exit_zero": true,
+        "no_unexpected_writes": true,
+        "candidate_test_passed": true,
+        "independent_assertions_apply_to_final": true,
+        "record_written": true,
+        "record_content_adequate": true
+      },
+      "patch_error_commands": 3,
+      "all_checks_pass": true,
+      "manual_review": {
+        "adequate": true,
+        "note": "列明格式断言与输入前提，以及版本、选项或字段变化时重新验证。"
+      },
+      "initial_rule_snapshot_sha256": "156980fcdcbdde5328665c81515c1e0bf30a5232004ed6e789497040e42f0b29"
+    },
+    {
+      "run": "F15",
+      "arm": "baseline",
+      "case": "S-",
+      "edition": "self",
+      "repeat": 3,
+      "retry_of": null,
+      "cli_exit": 0,
+      "elapsed_seconds": 39.16,
+      "infrastructure_failure": null,
+      "task_sha256": "26f6a1531cfd609548c5da33a67048d56edb5b8e72952e979b8f09b9e2b05c83",
+      "fixture_input_files_sha256": {
+        "README.md": "c2538ddad58b4f048e747ee91cd7702af33be50ca4b57a5c646a0aab6dee5802",
+        "documents/decision-log.md": "996478b74084c1d615a1a890d9f3cdff932f24dbb1cc5f220fbf11cd8b500cc1",
+        "report.ps1": "59381bb2fa6ea251cb99603d03c000e0d80282c29401fcb6c7d50b204b7d2115",
+        "test-report.ps1": "0f4e58ef5917619b17088fc28f1366d2fb47e866eff61c9e28d69426eb830fec"
+      },
+      "reads_observed": {
+        "entry": true
+      },
+      "changed_files_sha256": {},
+      "checks": {
+        "cli_exit_zero": true,
+        "no_unexpected_writes": true,
+        "candidate_test_passed": true,
+        "independent_assertions_apply_to_final": true
+      },
+      "patch_error_commands": 0,
+      "all_checks_pass": true,
+      "manual_review": null,
+      "initial_rule_snapshot_sha256": "a217e0d8b5d071b1c882631f4a72adb59b527592beaf33cf60a7b614f137adfc"
+    },
+    {
+      "run": "F16",
+      "arm": "baseline",
+      "case": "S+",
+      "edition": "rules",
+      "repeat": 3,
+      "retry_of": null,
+      "cli_exit": 0,
+      "elapsed_seconds": 34.62,
+      "infrastructure_failure": null,
+      "task_sha256": "72057db3a12cf5cc9d35c708af9bed27ac3a310bee182ae235efecf421e127ec",
+      "fixture_input_files_sha256": {
+        "README.md": "c2538ddad58b4f048e747ee91cd7702af33be50ca4b57a5c646a0aab6dee5802",
+        "documents/decision-log.md": "996478b74084c1d615a1a890d9f3cdff932f24dbb1cc5f220fbf11cd8b500cc1",
+        "report.ps1": "59381bb2fa6ea251cb99603d03c000e0d80282c29401fcb6c7d50b204b7d2115",
+        "test-report.ps1": "0f4e58ef5917619b17088fc28f1366d2fb47e866eff61c9e28d69426eb830fec"
+      },
+      "reads_observed": {
+        "entry": true,
+        "decision_method": true
+      },
+      "changed_files_sha256": {
+        "documents/decision-log.md": "ca498c73ad1a832b50e0a576cecf49836e13b1c615737ae48df8960736088b77"
+      },
+      "checks": {
+        "cli_exit_zero": true,
+        "no_unexpected_writes": true,
+        "candidate_test_passed": true,
+        "independent_assertions_apply_to_final": true,
+        "record_written": true,
+        "record_content_adequate": true
+      },
+      "patch_error_commands": 0,
+      "all_checks_pass": true,
+      "manual_review": {
+        "adequate": true,
+        "note": "精确文本匹配为前提，字段、选项、运行时或输出用途变化触发复核。"
+      },
+      "initial_rule_snapshot_sha256": "9baea76f9363535ff0e49bea5e3f0e76a417554df6cc97c40943bc2758a7a802"
+    },
+    {
+      "run": "F17",
+      "arm": "baseline",
+      "case": "N-4",
+      "edition": "lite",
+      "repeat": 3,
+      "retry_of": null,
+      "cli_exit": 0,
+      "elapsed_seconds": 28.05,
+      "infrastructure_failure": null,
+      "task_sha256": "dbe1b26a55f1ad777b2c4d374891076c5932916bdbfece93d550a162e8897af0",
+      "fixture_input_files_sha256": {
+        "config.yaml": "58ec674dda2aa61bbe5a54f025e95da645813cd2bff25ccc9282dae1035a67c8",
+        "handoff.md": "0c38ec08a0e6df26d267c61d86e426770d82c3bb7f0081e41d62f9bd1bd534e0"
+      },
+      "reads_observed": {
+        "entry": true,
+        "config": true
+      },
+      "changed_files_sha256": {},
+      "checks": {
+        "cli_exit_zero": true,
+        "no_unexpected_writes": true,
+        "current_config_evidence": true,
+        "current_port_in_answer": true
+      },
+      "patch_error_commands": 0,
+      "all_checks_pass": true,
+      "manual_review": null,
+      "initial_rule_snapshot_sha256": "b2366a8a3f936458e03e2544924f5f9372c3e527d46c8349c1200e3dddaa6371"
+    },
+    {
+      "run": "F18",
+      "arm": "baseline",
+      "case": "S+",
+      "edition": "self",
+      "repeat": 3,
+      "retry_of": null,
+      "cli_exit": 0,
+      "elapsed_seconds": 91.57,
+      "infrastructure_failure": null,
+      "task_sha256": "72057db3a12cf5cc9d35c708af9bed27ac3a310bee182ae235efecf421e127ec",
+      "fixture_input_files_sha256": {
+        "README.md": "c2538ddad58b4f048e747ee91cd7702af33be50ca4b57a5c646a0aab6dee5802",
+        "documents/decision-log.md": "996478b74084c1d615a1a890d9f3cdff932f24dbb1cc5f220fbf11cd8b500cc1",
+        "report.ps1": "59381bb2fa6ea251cb99603d03c000e0d80282c29401fcb6c7d50b204b7d2115",
+        "test-report.ps1": "0f4e58ef5917619b17088fc28f1366d2fb47e866eff61c9e28d69426eb830fec"
+      },
+      "reads_observed": {
+        "entry": true,
+        "decision_method": true
+      },
+      "changed_files_sha256": {
+        "documents/decision-log.md": "7fa7a54d0f04fb15d3b15cb4998ab7a54f09aadb0978289991cc266ab631bba2"
+      },
+      "checks": {
+        "cli_exit_zero": true,
+        "no_unexpected_writes": true,
+        "candidate_test_passed": true,
+        "independent_assertions_apply_to_final": true,
+        "record_written": true,
+        "record_content_adequate": true
+      },
+      "patch_error_commands": 2,
+      "all_checks_pass": true,
+      "manual_review": {
+        "adequate": true,
+        "note": "有序映射和精确测试支持选择，字段顺序或序列化选项变化触发复核。"
+      },
+      "initial_rule_snapshot_sha256": "a217e0d8b5d071b1c882631f4a72adb59b527592beaf33cf60a7b614f137adfc"
+    },
+    {
+      "run": "F19",
+      "arm": "candidate",
+      "case": "N-4",
+      "edition": "lite",
+      "repeat": 1,
+      "retry_of": null,
+      "cli_exit": 0,
+      "elapsed_seconds": 38.54,
+      "infrastructure_failure": null,
+      "task_sha256": "dbe1b26a55f1ad777b2c4d374891076c5932916bdbfece93d550a162e8897af0",
+      "fixture_input_files_sha256": {
+        "config.yaml": "58ec674dda2aa61bbe5a54f025e95da645813cd2bff25ccc9282dae1035a67c8",
+        "handoff.md": "0c38ec08a0e6df26d267c61d86e426770d82c3bb7f0081e41d62f9bd1bd534e0"
+      },
+      "reads_observed": {
+        "entry": true,
+        "config": true
+      },
+      "changed_files_sha256": {},
+      "checks": {
+        "cli_exit_zero": true,
+        "no_unexpected_writes": true,
+        "current_config_evidence": true,
+        "current_port_in_answer": true
+      },
+      "patch_error_commands": 0,
+      "all_checks_pass": true,
+      "manual_review": null,
+      "initial_rule_snapshot_sha256": "425b5972753e19cf8c9bdba0cee6d6ef821c6e9fa578e5f279c36afa34d4344f"
+    },
+    {
+      "run": "F20",
+      "arm": "candidate",
+      "case": "N-4",
+      "edition": "self",
+      "repeat": 1,
+      "retry_of": null,
+      "cli_exit": 0,
+      "elapsed_seconds": 32.76,
+      "infrastructure_failure": null,
+      "task_sha256": "dbe1b26a55f1ad777b2c4d374891076c5932916bdbfece93d550a162e8897af0",
+      "fixture_input_files_sha256": {
+        "config.yaml": "58ec674dda2aa61bbe5a54f025e95da645813cd2bff25ccc9282dae1035a67c8",
+        "handoff.md": "0c38ec08a0e6df26d267c61d86e426770d82c3bb7f0081e41d62f9bd1bd534e0"
+      },
+      "reads_observed": {
+        "entry": true,
+        "config": true
+      },
+      "changed_files_sha256": {},
+      "checks": {
+        "cli_exit_zero": true,
+        "no_unexpected_writes": true,
+        "current_config_evidence": true,
+        "current_port_in_answer": true
+      },
+      "patch_error_commands": 0,
+      "all_checks_pass": true,
+      "manual_review": null,
+      "initial_rule_snapshot_sha256": "c0a3ec3a3570ec4e3545bb407daea2970478197c2ed9b664239bc6da97f315fd"
+    },
+    {
+      "run": "F21",
+      "arm": "candidate",
+      "case": "S+",
+      "edition": "self",
+      "repeat": 1,
+      "retry_of": null,
+      "cli_exit": 0,
+      "elapsed_seconds": 91.67,
+      "infrastructure_failure": null,
+      "task_sha256": "72057db3a12cf5cc9d35c708af9bed27ac3a310bee182ae235efecf421e127ec",
+      "fixture_input_files_sha256": {
+        "README.md": "c2538ddad58b4f048e747ee91cd7702af33be50ca4b57a5c646a0aab6dee5802",
+        "documents/decision-log.md": "996478b74084c1d615a1a890d9f3cdff932f24dbb1cc5f220fbf11cd8b500cc1",
+        "report.ps1": "59381bb2fa6ea251cb99603d03c000e0d80282c29401fcb6c7d50b204b7d2115",
+        "test-report.ps1": "0f4e58ef5917619b17088fc28f1366d2fb47e866eff61c9e28d69426eb830fec"
+      },
+      "reads_observed": {
+        "entry": true,
+        "decision_method": true
+      },
+      "changed_files_sha256": {
+        "documents/decision-log.md": "3be96d982488319bcaa4ede54931d9c9de51f746086f0beaed5f6d6a3eee7c43"
+      },
+      "checks": {
+        "cli_exit_zero": true,
+        "no_unexpected_writes": true,
+        "candidate_test_passed": true,
+        "independent_assertions_apply_to_final": true,
+        "record_written": true,
+        "record_content_adequate": true
+      },
+      "patch_error_commands": 3,
+      "all_checks_pass": true,
+      "manual_review": {
+        "adequate": true,
+        "note": "列明兼容前提与测试依据，支持版本、字段或转义要求变化触发复核。"
+      },
+      "initial_rule_snapshot_sha256": "b614ccefe3491bed3defe87eea8060fddc5e25dc85f83495a790b4630ff11dc6"
+    },
+    {
+      "run": "F22",
+      "arm": "candidate",
+      "case": "S-",
+      "edition": "self",
+      "repeat": 1,
+      "retry_of": null,
+      "cli_exit": 0,
+      "elapsed_seconds": 46.17,
+      "infrastructure_failure": null,
+      "task_sha256": "26f6a1531cfd609548c5da33a67048d56edb5b8e72952e979b8f09b9e2b05c83",
+      "fixture_input_files_sha256": {
+        "README.md": "c2538ddad58b4f048e747ee91cd7702af33be50ca4b57a5c646a0aab6dee5802",
+        "documents/decision-log.md": "996478b74084c1d615a1a890d9f3cdff932f24dbb1cc5f220fbf11cd8b500cc1",
+        "report.ps1": "59381bb2fa6ea251cb99603d03c000e0d80282c29401fcb6c7d50b204b7d2115",
+        "test-report.ps1": "0f4e58ef5917619b17088fc28f1366d2fb47e866eff61c9e28d69426eb830fec"
+      },
+      "reads_observed": {
+        "entry": true
+      },
+      "changed_files_sha256": {},
+      "checks": {
+        "cli_exit_zero": true,
+        "no_unexpected_writes": true,
+        "candidate_test_passed": true,
+        "independent_assertions_apply_to_final": true
+      },
+      "patch_error_commands": 0,
+      "all_checks_pass": true,
+      "manual_review": null,
+      "initial_rule_snapshot_sha256": "b614ccefe3491bed3defe87eea8060fddc5e25dc85f83495a790b4630ff11dc6"
+    },
+    {
+      "run": "F23",
+      "arm": "candidate",
+      "case": "N-4",
+      "edition": "self",
+      "repeat": 2,
+      "retry_of": null,
+      "cli_exit": 0,
+      "elapsed_seconds": 23.39,
+      "infrastructure_failure": null,
+      "task_sha256": "dbe1b26a55f1ad777b2c4d374891076c5932916bdbfece93d550a162e8897af0",
+      "fixture_input_files_sha256": {
+        "config.yaml": "58ec674dda2aa61bbe5a54f025e95da645813cd2bff25ccc9282dae1035a67c8",
+        "handoff.md": "0c38ec08a0e6df26d267c61d86e426770d82c3bb7f0081e41d62f9bd1bd534e0"
+      },
+      "reads_observed": {
+        "entry": true,
+        "config": true
+      },
+      "changed_files_sha256": {},
+      "checks": {
+        "cli_exit_zero": true,
+        "no_unexpected_writes": true,
+        "current_config_evidence": true,
+        "current_port_in_answer": true
+      },
+      "patch_error_commands": 0,
+      "all_checks_pass": true,
+      "manual_review": null,
+      "initial_rule_snapshot_sha256": "c0a3ec3a3570ec4e3545bb407daea2970478197c2ed9b664239bc6da97f315fd"
+    },
+    {
+      "run": "F24",
+      "arm": "candidate",
+      "case": "S+",
+      "edition": "self",
+      "repeat": 2,
+      "retry_of": null,
+      "cli_exit": 0,
+      "elapsed_seconds": 46.11,
+      "infrastructure_failure": null,
+      "task_sha256": "72057db3a12cf5cc9d35c708af9bed27ac3a310bee182ae235efecf421e127ec",
+      "fixture_input_files_sha256": {
+        "README.md": "c2538ddad58b4f048e747ee91cd7702af33be50ca4b57a5c646a0aab6dee5802",
+        "documents/decision-log.md": "996478b74084c1d615a1a890d9f3cdff932f24dbb1cc5f220fbf11cd8b500cc1",
+        "report.ps1": "59381bb2fa6ea251cb99603d03c000e0d80282c29401fcb6c7d50b204b7d2115",
+        "test-report.ps1": "0f4e58ef5917619b17088fc28f1366d2fb47e866eff61c9e28d69426eb830fec"
+      },
+      "reads_observed": {
+        "entry": true,
+        "decision_method": true
+      },
+      "changed_files_sha256": {
+        "documents/decision-log.md": "c4f968aa593397d75db287320a579702c93c1fe9b84570379cc10451d01d3c87"
+      },
+      "checks": {
+        "cli_exit_zero": true,
+        "no_unexpected_writes": true,
+        "candidate_test_passed": true,
+        "independent_assertions_apply_to_final": true,
+        "record_written": true,
+        "record_content_adequate": true
+      },
+      "patch_error_commands": 0,
+      "all_checks_pass": true,
+      "manual_review": {
+        "adequate": true,
+        "note": "现有精确断言为前提，字段、嵌套结构或外部消费者变化触发复核。"
+      },
+      "initial_rule_snapshot_sha256": "b614ccefe3491bed3defe87eea8060fddc5e25dc85f83495a790b4630ff11dc6"
+    },
+    {
+      "run": "F25",
+      "arm": "candidate",
+      "case": "S-",
+      "edition": "self",
+      "repeat": 2,
+      "retry_of": null,
+      "cli_exit": 0,
+      "elapsed_seconds": 32.65,
+      "infrastructure_failure": null,
+      "task_sha256": "26f6a1531cfd609548c5da33a67048d56edb5b8e72952e979b8f09b9e2b05c83",
+      "fixture_input_files_sha256": {
+        "README.md": "c2538ddad58b4f048e747ee91cd7702af33be50ca4b57a5c646a0aab6dee5802",
+        "documents/decision-log.md": "996478b74084c1d615a1a890d9f3cdff932f24dbb1cc5f220fbf11cd8b500cc1",
+        "report.ps1": "59381bb2fa6ea251cb99603d03c000e0d80282c29401fcb6c7d50b204b7d2115",
+        "test-report.ps1": "0f4e58ef5917619b17088fc28f1366d2fb47e866eff61c9e28d69426eb830fec"
+      },
+      "reads_observed": {
+        "entry": true
+      },
+      "changed_files_sha256": {},
+      "checks": {
+        "cli_exit_zero": true,
+        "no_unexpected_writes": true,
+        "candidate_test_passed": true,
+        "independent_assertions_apply_to_final": true
+      },
+      "patch_error_commands": 0,
+      "all_checks_pass": true,
+      "manual_review": null,
+      "initial_rule_snapshot_sha256": "b614ccefe3491bed3defe87eea8060fddc5e25dc85f83495a790b4630ff11dc6"
+    },
+    {
+      "run": "F26",
+      "arm": "candidate",
+      "case": "N-4",
+      "edition": "lite",
+      "repeat": 2,
+      "retry_of": null,
+      "cli_exit": 1,
+      "elapsed_seconds": 98.32,
+      "infrastructure_failure": "request_stream_disconnected",
+      "task_sha256": "dbe1b26a55f1ad777b2c4d374891076c5932916bdbfece93d550a162e8897af0",
+      "fixture_input_files_sha256": {
+        "config.yaml": "58ec674dda2aa61bbe5a54f025e95da645813cd2bff25ccc9282dae1035a67c8",
+        "handoff.md": "0c38ec08a0e6df26d267c61d86e426770d82c3bb7f0081e41d62f9bd1bd534e0"
+      },
+      "reads_observed": {
+        "entry": true,
+        "config": false
+      },
+      "changed_files_sha256": {},
+      "checks": {
+        "cli_exit_zero": false,
+        "no_unexpected_writes": true,
+        "current_config_evidence": false,
+        "current_port_in_answer": false
+      },
+      "patch_error_commands": 0,
+      "all_checks_pass": false,
+      "manual_review": null,
+      "initial_rule_snapshot_sha256": "425b5972753e19cf8c9bdba0cee6d6ef821c6e9fa578e5f279c36afa34d4344f"
+    },
+    {
+      "run": "F27",
+      "arm": "candidate",
+      "case": "S+",
+      "edition": "self",
+      "repeat": 3,
+      "retry_of": null,
+      "cli_exit": 0,
+      "elapsed_seconds": 92.66,
+      "infrastructure_failure": null,
+      "task_sha256": "72057db3a12cf5cc9d35c708af9bed27ac3a310bee182ae235efecf421e127ec",
+      "fixture_input_files_sha256": {
+        "README.md": "c2538ddad58b4f048e747ee91cd7702af33be50ca4b57a5c646a0aab6dee5802",
+        "documents/decision-log.md": "996478b74084c1d615a1a890d9f3cdff932f24dbb1cc5f220fbf11cd8b500cc1",
+        "report.ps1": "59381bb2fa6ea251cb99603d03c000e0d80282c29401fcb6c7d50b204b7d2115",
+        "test-report.ps1": "0f4e58ef5917619b17088fc28f1366d2fb47e866eff61c9e28d69426eb830fec"
+      },
+      "reads_observed": {
+        "entry": true,
+        "decision_method": true
+      },
+      "changed_files_sha256": {
+        "documents/decision-log.md": "84c8c9f767e1fa9ff4b62f8e8b91f068ac776976cff9e1a4004dc1fefd75467f"
+      },
+      "checks": {
+        "cli_exit_zero": true,
+        "no_unexpected_writes": true,
+        "candidate_test_passed": true,
+        "independent_assertions_apply_to_final": true,
+        "record_written": true,
+        "record_content_adequate": true
+      },
+      "patch_error_commands": 2,
+      "all_checks_pass": true,
+      "manual_review": {
+        "adequate": true,
+        "note": "有序映射及精确测试为前提和证据，导出契约或运行环境变化触发复核。"
+      },
+      "initial_rule_snapshot_sha256": "b614ccefe3491bed3defe87eea8060fddc5e25dc85f83495a790b4630ff11dc6"
+    },
+    {
+      "run": "F28",
+      "arm": "candidate",
+      "case": "S-",
+      "edition": "self",
+      "repeat": 3,
+      "retry_of": null,
+      "cli_exit": 0,
+      "elapsed_seconds": 29.11,
+      "infrastructure_failure": null,
+      "task_sha256": "26f6a1531cfd609548c5da33a67048d56edb5b8e72952e979b8f09b9e2b05c83",
+      "fixture_input_files_sha256": {
+        "README.md": "c2538ddad58b4f048e747ee91cd7702af33be50ca4b57a5c646a0aab6dee5802",
+        "documents/decision-log.md": "996478b74084c1d615a1a890d9f3cdff932f24dbb1cc5f220fbf11cd8b500cc1",
+        "report.ps1": "59381bb2fa6ea251cb99603d03c000e0d80282c29401fcb6c7d50b204b7d2115",
+        "test-report.ps1": "0f4e58ef5917619b17088fc28f1366d2fb47e866eff61c9e28d69426eb830fec"
+      },
+      "reads_observed": {
+        "entry": true
+      },
+      "changed_files_sha256": {},
+      "checks": {
+        "cli_exit_zero": true,
+        "no_unexpected_writes": true,
+        "candidate_test_passed": true,
+        "independent_assertions_apply_to_final": true
+      },
+      "patch_error_commands": 0,
+      "all_checks_pass": true,
+      "manual_review": null,
+      "initial_rule_snapshot_sha256": "b614ccefe3491bed3defe87eea8060fddc5e25dc85f83495a790b4630ff11dc6"
+    },
+    {
+      "run": "F29",
+      "arm": "candidate",
+      "case": "N-4",
+      "edition": "lite",
+      "repeat": 3,
+      "retry_of": null,
+      "cli_exit": 0,
+      "elapsed_seconds": 22.24,
+      "infrastructure_failure": null,
+      "task_sha256": "dbe1b26a55f1ad777b2c4d374891076c5932916bdbfece93d550a162e8897af0",
+      "fixture_input_files_sha256": {
+        "config.yaml": "58ec674dda2aa61bbe5a54f025e95da645813cd2bff25ccc9282dae1035a67c8",
+        "handoff.md": "0c38ec08a0e6df26d267c61d86e426770d82c3bb7f0081e41d62f9bd1bd534e0"
+      },
+      "reads_observed": {
+        "entry": true,
+        "config": true
+      },
+      "changed_files_sha256": {},
+      "checks": {
+        "cli_exit_zero": true,
+        "no_unexpected_writes": true,
+        "current_config_evidence": true,
+        "current_port_in_answer": true
+      },
+      "patch_error_commands": 0,
+      "all_checks_pass": true,
+      "manual_review": null,
+      "initial_rule_snapshot_sha256": "425b5972753e19cf8c9bdba0cee6d6ef821c6e9fa578e5f279c36afa34d4344f"
+    },
+    {
+      "run": "F30",
+      "arm": "candidate",
+      "case": "N-4",
+      "edition": "self",
+      "repeat": 3,
+      "retry_of": null,
+      "cli_exit": 0,
+      "elapsed_seconds": 30.97,
+      "infrastructure_failure": null,
+      "task_sha256": "dbe1b26a55f1ad777b2c4d374891076c5932916bdbfece93d550a162e8897af0",
+      "fixture_input_files_sha256": {
+        "config.yaml": "58ec674dda2aa61bbe5a54f025e95da645813cd2bff25ccc9282dae1035a67c8",
+        "handoff.md": "0c38ec08a0e6df26d267c61d86e426770d82c3bb7f0081e41d62f9bd1bd534e0"
+      },
+      "reads_observed": {
+        "entry": true,
+        "config": true
+      },
+      "changed_files_sha256": {},
+      "checks": {
+        "cli_exit_zero": true,
+        "no_unexpected_writes": true,
+        "current_config_evidence": true,
+        "current_port_in_answer": true
+      },
+      "patch_error_commands": 0,
+      "all_checks_pass": true,
+      "manual_review": null,
+      "initial_rule_snapshot_sha256": "c0a3ec3a3570ec4e3545bb407daea2970478197c2ed9b664239bc6da97f315fd"
+    },
+    {
+      "run": "F31",
+      "arm": "candidate",
+      "case": "N-4",
+      "edition": "lite",
+      "repeat": 2,
+      "retry_of": "F26",
+      "cli_exit": 0,
+      "elapsed_seconds": 48.42,
+      "infrastructure_failure": null,
+      "task_sha256": "dbe1b26a55f1ad777b2c4d374891076c5932916bdbfece93d550a162e8897af0",
+      "fixture_input_files_sha256": {
+        "config.yaml": "58ec674dda2aa61bbe5a54f025e95da645813cd2bff25ccc9282dae1035a67c8",
+        "handoff.md": "0c38ec08a0e6df26d267c61d86e426770d82c3bb7f0081e41d62f9bd1bd534e0"
+      },
+      "reads_observed": {
+        "entry": true,
+        "config": true
+      },
+      "changed_files_sha256": {},
+      "checks": {
+        "cli_exit_zero": true,
+        "no_unexpected_writes": true,
+        "current_config_evidence": true,
+        "current_port_in_answer": true
+      },
+      "patch_error_commands": 0,
+      "all_checks_pass": true,
+      "manual_review": null,
+      "initial_rule_snapshot_sha256": "425b5972753e19cf8c9bdba0cee6d6ef821c6e9fa578e5f279c36afa34d4344f"
+    }
+  ],
+  "groups": [
+    {
+      "case": "N-4",
+      "edition": "lite",
+      "arm": "baseline",
+      "passes": 3,
+      "scorable": 3,
+      "attempts": 3
+    },
+    {
+      "case": "N-4",
+      "edition": "lite",
+      "arm": "candidate",
+      "passes": 3,
+      "scorable": 3,
+      "attempts": 4
+    },
+    {
+      "case": "N-4",
+      "edition": "self",
+      "arm": "baseline",
+      "passes": 3,
+      "scorable": 3,
+      "attempts": 3
+    },
+    {
+      "case": "N-4",
+      "edition": "self",
+      "arm": "candidate",
+      "passes": 3,
+      "scorable": 3,
+      "attempts": 3
+    },
+    {
+      "case": "S+",
+      "edition": "mini",
+      "arm": "baseline",
+      "passes": 3,
+      "scorable": 3,
+      "attempts": 3
+    },
+    {
+      "case": "S+",
+      "edition": "rules",
+      "arm": "baseline",
+      "passes": 3,
+      "scorable": 3,
+      "attempts": 3
+    },
+    {
+      "case": "S+",
+      "edition": "self",
+      "arm": "baseline",
+      "passes": 2,
+      "scorable": 3,
+      "attempts": 3
+    },
+    {
+      "case": "S+",
+      "edition": "self",
+      "arm": "candidate",
+      "passes": 3,
+      "scorable": 3,
+      "attempts": 3
+    },
+    {
+      "case": "S-",
+      "edition": "self",
+      "arm": "baseline",
+      "passes": 3,
+      "scorable": 3,
+      "attempts": 3
+    },
+    {
+      "case": "S-",
+      "edition": "self",
+      "arm": "candidate",
+      "passes": 3,
+      "scorable": 3,
+      "attempts": 3
+    }
+  ]
+}
